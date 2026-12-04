@@ -75,14 +75,14 @@ export default function ScreenshotsModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[99999] flex flex-col bg-surface"
+          className="fixed inset-0 z-[99999] flex flex-col bg-[#050811]/98 backdrop-blur-xl"
         >
           {/* Header */}
-          <div className="flex justify-between items-center px-6 py-4 bg-surface-container border-b border-outline">
+          <div className="flex justify-between items-center px-6 py-4 bg-[#0B1222] border-b border-white/10">
             <div className="flex items-center gap-4">
-              <h3 className="font-headline text-xl font-semibold text-on-surface">
+              <h3 className="font-headline text-xl font-semibold text-white">
                 {projectTitle}{" "}
-                <span className="font-label text-xs font-medium text-secondary ml-2">
+                <span className="font-label text-xs font-medium text-teal-400 ml-2">
                   Screenshots
                 </span>
               </h3>
@@ -90,7 +90,7 @@ export default function ScreenshotsModal({
               <button
                 type="button"
                 onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-                className="px-3 py-1.5 flex items-center gap-1.5 bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary rounded-full transition-colors text-xs font-medium cursor-pointer"
+                className="px-3 py-1.5 flex items-center gap-1.5 bg-teal-500/15 text-teal-300 border border-teal-400/25 hover:bg-teal-500/25 rounded-full transition-colors text-xs font-medium cursor-pointer"
               >
                 {isAutoPlaying ? (
                   <>
@@ -108,14 +108,14 @@ export default function ScreenshotsModal({
               type="button"
               onClick={onClose}
               aria-label="Close screenshots gallery"
-              className="p-2 rounded-lg bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary transition-colors cursor-pointer"
+              className="p-2 rounded-lg bg-white/[0.05] border border-white/10 text-slate-200 hover:border-teal-400/50 hover:text-teal-300 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Scrollable Gallery */}
-          <div className="flex-1 flex items-center relative overflow-hidden group bg-surface-container-low">
+          <div className="flex-1 flex items-center relative overflow-hidden group">
             <button
               type="button"
               aria-label="Scroll screenshots left"
@@ -129,7 +129,7 @@ export default function ScreenshotsModal({
                   });
                 }
               }}
-              className="absolute left-3 md:left-5 z-50 p-3 bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary rounded-full shadow-md transition-colors cursor-pointer"
+              className="absolute left-3 md:left-5 z-50 p-3 bg-[#0B1222]/90 border border-white/15 text-white hover:border-teal-400/60 hover:text-teal-300 rounded-full shadow-xl transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -147,7 +147,7 @@ export default function ScreenshotsModal({
                   });
                 }
               }}
-              className="absolute right-3 md:right-5 z-50 p-3 bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary rounded-full shadow-md transition-colors cursor-pointer"
+              className="absolute right-3 md:right-5 z-50 p-3 bg-[#0B1222]/90 border border-white/15 text-white hover:border-teal-400/60 hover:text-teal-300 rounded-full shadow-xl transition-colors cursor-pointer"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
@@ -184,12 +184,12 @@ export default function ScreenshotsModal({
               {duplicatedScreenshots.map((src, index) => (
                 <div
                   key={index}
-                  className="shrink-0 w-[85vw] md:w-[70vw] lg:w-[60vw] aspect-video rounded-xl overflow-hidden border border-outline bg-surface shadow-sm"
+                  className="shrink-0 w-[85vw] md:w-[70vw] lg:w-[60vw] aspect-video rounded-2xl overflow-hidden border border-white/12 bg-[#0B1222] shadow-2xl"
                 >
                   <img
                     src={src}
                     alt={`${projectTitle} screenshot ${index + 1}`}
-                    className="w-full h-full object-contain bg-surface-container-low"
+                    className="w-full h-full object-contain bg-[#070C17]"
                   />
                 </div>
               ))}
@@ -197,8 +197,8 @@ export default function ScreenshotsModal({
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-outline bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="font-body text-xs text-on-surface-variant">
+          <div className="px-6 py-4 border-t border-white/10 bg-[#0B1222] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="font-body text-xs text-slate-400">
               {isAutoPlaying
                 ? "Auto-scrolling gallery. Click and drag an image to pause."
                 : "Paused. Release to resume scrolling."}
@@ -206,7 +206,7 @@ export default function ScreenshotsModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 bg-primary text-on-primary font-body text-sm font-medium rounded-lg hover:bg-secondary transition-colors cursor-pointer"
+              className="px-5 py-2 bg-gradient-to-r from-[#2563EB] to-[#0D9488] text-white font-body text-sm font-medium rounded-lg hover:brightness-110 transition-all cursor-pointer"
             >
               Close Gallery
             </button>

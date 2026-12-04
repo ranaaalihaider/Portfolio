@@ -36,7 +36,7 @@ const splineSansMono = Spline_Sans_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#050811",
   width: "device-width",
   initialScale: 1,
 };

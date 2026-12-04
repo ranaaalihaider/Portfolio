@@ -9,40 +9,39 @@ import {
   Smartphone,
   Terminal,
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import SpotlightCard from "./SpotlightCard";
 
-const SERVICE_ICONS = [
-  Layers,
-  Server,
-  Terminal,
-  Smartphone,
-  Database,
-  BrainCircuit,
-];
-
-const CARD_THEMES = [
+const SERVICE_STYLES = [
   {
-    card: "bg-card-blue",
-    iconWrap: "bg-surface-container text-primary",
+    icon: Layers,
+    badge: "bg-blue-500/12 border-blue-400/25 text-blue-400",
+    spotlight: "rgba(59, 130, 246, 0.16)",
   },
   {
-    card: "bg-card-cyan",
-    iconWrap: "bg-surface-container text-secondary",
+    icon: Server,
+    badge: "bg-teal-500/12 border-teal-400/25 text-teal-400",
+    spotlight: "rgba(20, 184, 166, 0.16)",
   },
   {
-    card: "bg-card-indigo",
-    iconWrap: "bg-surface-container text-primary",
+    icon: Terminal,
+    badge: "bg-sky-500/12 border-sky-400/25 text-sky-400",
+    spotlight: "rgba(56, 189, 248, 0.15)",
   },
   {
-    card: "bg-surface-container",
-    iconWrap: "bg-primary-container text-on-primary-container",
+    icon: Smartphone,
+    badge: "bg-emerald-500/12 border-emerald-400/25 text-emerald-400",
+    spotlight: "rgba(16, 185, 129, 0.15)",
   },
   {
-    card: "bg-surface-container",
-    iconWrap: "bg-primary-container text-on-primary-container",
+    icon: Database,
+    badge: "bg-indigo-500/12 border-indigo-400/25 text-indigo-400",
+    spotlight: "rgba(99, 102, 241, 0.16)",
   },
   {
-    card: "bg-surface-container",
-    iconWrap: "bg-primary-container text-on-primary-container",
+    icon: BrainCircuit,
+    badge: "bg-amber-500/12 border-amber-400/25 text-amber-400",
+    spotlight: "rgba(245, 158, 11, 0.14)",
   },
 ];
 
@@ -51,47 +50,60 @@ export default function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="py-12 lg:py-20 bg-surface border-b border-outline-variant"
+      className="py-16 lg:py-24 bg-[#050811] border-b border-white/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
-        <div className="flex flex-col gap-1">
-          <h2
-            id="services-heading"
-            className="font-headline text-[26px] leading-[32px] lg:text-[36px] lg:leading-[44px] font-semibold tracking-[-0.5px] text-on-surface"
-          >
-            Services
-          </h2>
-          <p className="font-body text-[15px] lg:text-[17px] text-on-surface-variant max-w-prose">
-            Engineering capabilities across web, mobile, desktop, and
-            intelligent systems.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col gap-9">
+        <ScrollReveal>
+          <div className="flex flex-col gap-2">
+            <span className="font-label text-xs font-medium uppercase tracking-[0.16em] text-blue-400">
+              Capabilities
+            </span>
+            <h2
+              id="services-heading"
+              className="font-headline text-[26px] leading-[32px] lg:text-[34px] lg:leading-[42px] font-semibold tracking-[-0.02em] text-white"
+            >
+              Services
+            </h2>
+            <p className="font-body text-sm lg:text-[16px] text-slate-400 max-w-xl">
+              End-to-end engineering capabilities across web platforms, backend
+              APIs, mobile apps, business systems, and AI.
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {services.map((service, index) => {
-            const Icon = SERVICE_ICONS[index % SERVICE_ICONS.length];
-            const theme = CARD_THEMES[index % CARD_THEMES.length];
+            const style = SERVICE_STYLES[index % SERVICE_STYLES.length];
+            const Icon = style.icon;
 
             return (
-              <article
+              <ScrollReveal
                 key={service.title}
-                className={`h-full ${theme.card} border border-outline rounded-xl p-6 shadow-sm flex flex-col gap-4 transition-all duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-primary`}
+                delay={(index % 3) * 0.07}
+                className="h-full"
               >
-                <div
-                  className={`w-10 h-10 rounded-lg border border-outline flex items-center justify-center ${theme.iconWrap}`}
+                <SpotlightCard
+                  spotlightColor={style.spotlight}
+                  className="group h-full rounded-2xl border border-white/[0.09] bg-[#0B1222] hover:border-white/20 transition-all duration-300 hover:-translate-y-1.5 card-rim"
                 >
-                  <Icon className="w-5 h-5" aria-hidden="true" />
-                </div>
+                  <article className="h-full p-6 flex flex-col gap-4">
+                    <div
+                      className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${style.badge}`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="font-headline text-xl font-semibold text-on-surface">
-                    {service.title}
-                  </h3>
-                  <p className="font-body text-[15px] leading-[23px] text-on-surface-variant">
-                    {service.description}
-                  </p>
-                </div>
-              </article>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-headline text-lg font-semibold text-white">
+                        {service.title}
+                      </h3>
+                      <p className="font-body text-sm leading-[23px] text-slate-400">
+                        {service.description}
+                      </p>
+                    </div>
+                  </article>
+                </SpotlightCard>
+              </ScrollReveal>
             );
           })}
         </div>
