@@ -1,98 +1,58 @@
-# Design System — Ali Haider Portfolio & Product Studio
+# Design System — Ali Haider Portfolio & Software Products (Light)
 
-This document defines the visual language, typography scale, spacing discipline, and component standards for the **Portfolio + Multi-Product Umbrella Platform**. Every new section and every newly added software product must follow these terms so the site looks intentionally crafted and never feels generic or AI-generated.
+Synced from Google Stitch Project `14409297149460512182` (**Ali Haider — Portfolio & Products Design System**).
 
----
-
-## 1. Visual Philosophy (Anti-Generic / Modern Craft)
-
-1. **Restraint Over Spectacle**: Prefer deep slate surfaces, crisp `1px` hairline borders, high-contrast typography, and real product photography over loud neon gradients, heavy glow blobs, or floating decorative clutter.
-2. **Disciplined Typography (No Oversized Text)**:
-   - Never use `5rem+` shouting hero headlines.
-   - Maintain a tight, editorial typographic scale across mobile, tablet, and desktop.
-3. **Asymmetric Editorial Layouts**:
-   - Product showcase cards use a **7 / 5 split** on desktop (hero visual on the left, structured details & action bar on the right) and stack cleanly on mobile.
-4. **Authentic Visuals**:
-   - Every software product must have a dedicated **16:9 studio-grade hero image** showing real device/interface framing in matching dark-slate lighting (no stock clip-art, no garbled AI text).
-5. **Product Autonomy With Shared Cohesion**:
-   - Individual product landing pages (e.g., `/products/ppt-remote-and-mouse`) may maintain their own Light/Dark theme and brand accent (e.g., Teal `#00897b` / `#14b8a6`), connected back to the main portfolio via the slim `.umbrella-bar` breadcrumb strip.
+This design system powers the personal developer portfolio and multi-product umbrella platform (`https://www.alihaider.site`) in a refined **Editorial Light Minimalism with Kinetic Accents** architectural style.
 
 ---
 
-## 2. Color & Surface Tokens
+## 1. Visual Principles
 
-| Token | Value | Usage |
+- **Crisp Porcelain Surfaces**: Alternate `#FFFFFF` (`surface`) and `#F8FAFC` (`surface-container-low`) across sections, with `#F3F6FC` (`surface-container`) and soft tonal accents (`#EEF4FF`, `#ECFAFF`, `#F1F2FF`) for cards and navigation.
+- **No Visual Clutter**: Never use `backdrop-blur`, frosted glassmorphism, neon glow blobs, or gradient text (`bg-clip-text`).
+- **Distinct Product vs. Project Structures**:
+  - **My Products**: Interactive horizontal product showcase slider (7/5 split) with platform chips, `Live` badges, direct landing page CTA, and bottom Quick Product Switcher Strip.
+  - **Featured Projects**: Category-filterable 3-column case-study grid with preview images, mono tech stack tags, Screenshots modal, GitHub, and Live Demo links.
+- **Purposeful Kinetic Motion**: Smooth `transform` and `opacity` reveals (`cubic-bezier(0.22, 1, 0.36, 1)`) and subtle dashed SVG orbit rings behind the hero portrait, always honoring `prefers-reduced-motion`.
+
+---
+
+## 2. Color Tokens
+
+| Token | Value | Role |
 |---|---|---|
-| `--background` | `#020617` | Primary canvas background |
-| `--card` | `#0f172a` | Elevated cards, dropdowns, slider containers |
-| `--border` | `#1e293b` | `1px` structural hairline borders |
-| `--foreground` | `#f8fafc` | Primary headings and body emphasis |
-| `--muted-foreground` | `#94a3b8` | Secondary descriptions, metadata, captions |
-| `--primary` | `#3b82f6` | Primary brand actions, active indicators |
-| Product Accent (PPT Remote) | `#14b8a6` (Dark) / `#00897b` (Light) | Product badges, checkmarks, laser highlight |
-| Status Live | `#10b981` (`emerald-400/500`) | Live release pills & availability dot |
-
-### Surface Rules
-- Use `border border-border` (`1px solid #1e293b`) to separate layers instead of thick drop shadows.
-- Glass overlays on top of product photography use `bg-[#0b1120]/85 backdrop-blur-md border border-white/10`.
-
----
-
-## 3. Typography Scale (Strict Non-Oversized Caps)
-
-Font family: `Inter` (`--font-inter`), `antialiased`, `tabular-nums` for counters and version numbers.
-
-| Role | Mobile | Tablet (`sm`/`md`) | Desktop (`lg`) | Weight & Tracking |
-|---|---|---|---|---|
-| Eyebrow / Kicker | `11px`–`12px` | `12px` | `12px` | `font-semibold uppercase tracking-[0.16em]` |
-| Page H1 (Hero) | `30px` (`text-3xl`) | `36px` (`text-4xl`) | `44px` (`lg:text-[2.75rem]`) | `font-bold tracking-tight leading-[1.15]` |
-| Section H2 | `24px` (`text-2xl`) | `30px` (`text-3xl`) | `30px` (`text-3xl`) | `font-semibold tracking-tight` |
-| Product Card H3 | `20px` (`text-xl`) | `24px` (`text-2xl`) | `24px` (`text-2xl`) | `font-semibold tracking-tight` |
-| Body Copy | `14px` (`text-sm`) | `15px`–`16px` (`text-base`) | `15px`–`16px` (`text-base`) | `leading-relaxed text-muted-foreground` |
-| Micro Badges / Meta | `11px` | `11px`–`12px` | `12px` | `font-medium` |
-
-**Hard Limits**:
-- Hero `<h1>` must never exceed `48px` (`3rem`).
-- Section `<h2>` must never exceed `32px` (`2rem`).
-- Keep descriptions to **2–3 concise sentences** per product card.
+| `primary` | `#1D4ED8` | Primary Cobalt Blue CTAs, active tabs, brand badge |
+| `on-primary` | `#FFFFFF` | Text on primary surfaces |
+| `primary-container` | `#DBEAFE` | Soft blue pills & secondary icon containers |
+| `on-primary-container` | `#1E3A8A` | Ink inside `primary-container` |
+| `secondary` | `#0369A1` | Ocean Cyan metadata labels, dates, button hover |
+| `surface` | `#FFFFFF` | Primary page canvas & alternating sections |
+| `on-surface` | `#0F172A` | Primary Deep Slate headings and text |
+| `surface-container-low` | `#F8FAFC` | Alternating porcelain sections & tag backgrounds |
+| `surface-container` | `#F3F6FC` | Elevated cards, header bar, footer, slider frame |
+| `card-blue` / `card-cyan` / `card-indigo` | `#EEF4FF` / `#ECFAFF` / `#F1F2FF` | Tinted profile, service, and ecosystem accent cards |
+| `on-surface-variant` | `#475569` | Secondary descriptions & muted metadata |
+| `outline` / `outline-variant` | `#CBD5E1` / `#E2E8F0` | `1px` crisp structural borders & dividers |
+| `success` / `success-container` | `#047857` / `#D1FAE5` | Live release status badges |
 
 ---
 
-## 4. Product Hero Slider Specification
+## 3. Typography Pairing
 
-Component: `Landing Page/src/components/ProductsShowcaseSection.tsx`
+Loaded via `next/font/google` in `src/app/layout.tsx`:
 
-### Layout & Behavior
-- **Desktop (`lg`)**: 12-column grid — `lg:col-span-7` clickable hero media + `lg:col-span-5` structured summary, 4 concise highlights, platform pills, and CTAs.
-- **Mobile (`< lg`)**: Full-width `16:10` clickable hero image stacked cleanly above product summary and touch-friendly buttons.
-- **Interaction**:
-  - Clicking anywhere on the hero visual navigates directly to the product's dedicated landing page (`product.href`).
-  - Auto-advances every `6.5s`, pausing automatically on mouse hover, keyboard focus, or `prefers-reduced-motion`.
-  - Supports **touch swipe** (mobile), **Left/Right keyboard arrows**, **Prev/Next buttons**, and **segmented pagination indicators**.
-
-### Art Direction for Future Product Hero Images
-When adding a new product, save a **16:9 JPEG/WebP** hero visual to:
-`Landing Page/public/images/products/<slug>-hero.jpg`
-
-Prompt / shooting guidelines:
-- Deep dark-slate studio background (`#080d18`–`#0f172a`) with subtle directional lighting.
-- Realistic device framing (laptop, desktop monitor, phone, or clean browser frame) showing abstract/clean UI geometry with zero garbled text.
-- Subtle brand accent highlight matching `product.accentColor`.
-- Balanced negative space around edges so corner badges never overlap key subject areas.
-- Target file size under `650 KB` (`1200×675` or `1600×900`) for fast LCP.
+| Role | Font Family | Desktop Scale | Mobile Scale |
+|---|---|---|---|
+| Display Hero H1 | `Wix Madefor Display` | `52px / 60px` (`-1px`, `700`) | `32px / 38px` (`-0.5px`, `700`) |
+| Section Headline H2 | `Wix Madefor Display` | `36px / 44px` (`-0.5px`, `600`) | `26px / 32px` (`-0.25px`, `600`) |
+| Card Title H3 | `Wix Madefor Display` | `20px–24px` (`600`) | `20px` (`600`) |
+| Body Copy & Buttons | `Instrument Sans` | `15px–17px` (`400` / `500`) | `14px–15px` (`400` / `500`) |
+| Mono Labels, Dates & Stack Tags | `Spline Sans Mono` | `12px / 16px` (`500`) | `12px / 16px` (`500`) |
 
 ---
 
-## 5. Responsive Breakpoints & Mobile Rules
+## 4. Layout, Shapes & Spacing
 
-| Breakpoint | Behavior |
-|---|---|
-| `< 640px` (Mobile) | Single-column layout, compact `64px` sticky header with quick `Products` pill + drawer accordion, swipeable slider, zero horizontal overflow (`overflow-x-hidden`). |
-| `640px – 1023px` (Tablet) | 2-column grids where appropriate; slider remains stacked for comfortable visual framing. |
-| `>= 1024px` (Desktop) | Full desktop navbar with interactive `Products` dropdown menu, 12-column hero & slider split, 3-column multi-link footer. |
-
-### Accessibility Baseline
-- Exactly one semantic `<main>` landmark per page.
-- Full keyboard support (`Escape` closes menus, `ArrowLeft`/`ArrowRight` navigates slider, visible `focus-visible` rings).
-- Descriptive `alt` text on every product hero and logo image.
-- Minimum `40px` interactive touch target heights on mobile buttons.
+- **Container**: `max-w-7xl` (`1280px`) with `px-6 lg:px-8` horizontal margin and `py-12 lg:py-20` vertical section rhythm.
+- **Border Radius**: `12px` (`rounded-xl`) on cards & slider frames, `8px` (`rounded-lg`) on buttons & icon boxes, `6px` (`rounded-md`) on mono chips, `9999px` (`rounded-full`) on filter/status pills.
+- **Product Hero Artwork**: Always use real product interface captures (`16:10` / `16:9` in `public/images/products/<slug>-hero.png`) displayed with `object-contain` so no device frames clip across viewports.

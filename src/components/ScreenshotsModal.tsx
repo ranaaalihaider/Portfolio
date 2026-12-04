@@ -11,20 +11,22 @@ interface ScreenshotsModalProps {
   projectTitle: string;
 }
 
-export default function ScreenshotsModal({ isOpen, onClose, screenshots, projectTitle }: ScreenshotsModalProps) {
+export default function ScreenshotsModal({
+  isOpen,
+  onClose,
+  screenshots,
+  projectTitle,
+}: ScreenshotsModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  
-  // Drag to scroll state
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
 
-  // Prevent scrolling on body when modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
-      setTimeout(() => setIsAutoPlaying(true), 0); // Reset to playing when opened
+      setTimeout(() => setIsAutoPlaying(true), 0);
     } else {
       document.body.style.overflow = "auto";
     }
@@ -33,7 +35,6 @@ export default function ScreenshotsModal({ isOpen, onClose, screenshots, project
     };
   }, [isOpen]);
 
-  // Smooth Auto-scroll effect
   useEffect(() => {
     let animationFrameId: number;
     let lastTime = performance.now();
@@ -41,12 +42,14 @@ export default function ScreenshotsModal({ isOpen, onClose, screenshots, project
     const autoScroll = (time: number) => {
       if (isAutoPlaying && scrollRef.current) {
         const deltaTime = time - lastTime;
-        if (deltaTime > 16) { // Cap at ~60fps
-          scrollRef.current.scrollLeft += 1.5; // Scroll speed
+        if (deltaTime > 16) {
+          scrollRef.current.scrollLeft += 1.5;
           lastTime = time;
 
-          // Seamless loop: if scrolled past halfway (since we duplicated images), reset to 0
-          if (scrollRef.current.scrollLeft >= scrollRef.current.scrollWidth / 2) {
+          if (
+            scrollRef.current.scrollLeft >=
+            scrollRef.current.scrollWidth / 2
+          ) {
             scrollRef.current.scrollLeft = 0;
           }
         }
@@ -57,13 +60,12 @@ export default function ScreenshotsModal({ isOpen, onClose, screenshots, project
     if (isOpen) {
       animationFrameId = requestAnimationFrame(autoScroll);
     }
-    
+
     return () => cancelAnimationFrame(animationFrameId);
   }, [isOpen, isAutoPlaying]);
 
   if (!isOpen) return null;
 
-  // Duplicate screenshots to create a seamless infinite loop for native scrolling
   const duplicatedScreenshots = [...screenshots, ...screenshots];
 
   return (
@@ -73,72 +75,88 @@ export default function ScreenshotsModal({ isOpen, onClose, screenshots, project
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[99999] flex flex-col bg-background/95 backdrop-blur-md"
+          className="fixed inset-0 z-[99999] flex flex-col bg-surface"
         >
           {/* Header */}
-          <div className="flex justify-between items-center p-6 border-b border-border/50">
+          <div className="flex justify-between items-center px-6 py-4 bg-surface-container border-b border-outline">
             <div className="flex items-center gap-4">
-              <h3 className="text-2xl font-bold">{projectTitle} <span className="text-primary font-normal text-lg ml-2">Screenshots</span></h3>
-              
-              {/* Play/Pause Toggle */}
+              <h3 className="font-headline text-xl font-semibold text-on-surface">
+                {projectTitle}{" "}
+                <span className="font-label text-xs font-medium text-secondary ml-2">
+                  Screenshots
+                </span>
+              </h3>
+
               <button
+                type="button"
                 onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-                className="ml-4 p-2 flex items-center gap-2 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground rounded-full transition-colors text-sm font-bold"
+                className="px-3 py-1.5 flex items-center gap-1.5 bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary rounded-full transition-colors text-xs font-medium cursor-pointer"
               >
                 {isAutoPlaying ? (
                   <>
-                    <Pause className="w-4 h-4" /> Pause
+                    <Pause className="w-3.5 h-3.5" /> Pause
                   </>
                 ) : (
                   <>
-                    <Play className="w-4 h-4" /> Play
+                    <Play className="w-3.5 h-3.5" /> Play
                   </>
                 )}
               </button>
             </div>
 
-            <button 
+            <button
+              type="button"
               onClick={onClose}
-              className="p-2 bg-muted hover:bg-primary/20 hover:text-primary rounded-full transition-colors"
+              aria-label="Close screenshots gallery"
+              className="p-2 rounded-lg bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary transition-colors cursor-pointer"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Scrollable Gallery Container */}
-          <div className="flex-1 flex items-center relative overflow-hidden group">
-            
-            {/* Left Navigation Arrow */}
-            <button 
+          {/* Scrollable Gallery */}
+          <div className="flex-1 flex items-center relative overflow-hidden group bg-surface-container-low">
+            <button
+              type="button"
+              aria-label="Scroll screenshots left"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsAutoPlaying(false);
                 if (scrollRef.current) {
-                  scrollRef.current.scrollBy({ left: -window.innerWidth * 0.6, behavior: 'smooth' });
+                  scrollRef.current.scrollBy({
+                    left: -window.innerWidth * 0.6,
+                    behavior: "smooth",
+                  });
                 }
               }}
-              className="absolute left-2 md:left-4 z-50 p-2 md:p-4 bg-background/80 hover:bg-primary/90 text-primary hover:text-primary-foreground backdrop-blur-xl rounded-full shadow-[0_0_20px_rgba(var(--primary),0.2)] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 transform md:-translate-x-4 md:group-hover:translate-x-0"
+              className="absolute left-3 md:left-5 z-50 p-3 bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary rounded-full shadow-md transition-colors cursor-pointer"
             >
-              <ChevronLeft className="w-8 h-8" />
+              <ChevronLeft className="w-6 h-6" />
             </button>
 
-            {/* Right Navigation Arrow */}
-            <button 
+            <button
+              type="button"
+              aria-label="Scroll screenshots right"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsAutoPlaying(false);
                 if (scrollRef.current) {
-                  scrollRef.current.scrollBy({ left: window.innerWidth * 0.6, behavior: 'smooth' });
+                  scrollRef.current.scrollBy({
+                    left: window.innerWidth * 0.6,
+                    behavior: "smooth",
+                  });
                 }
               }}
-              className="absolute right-2 md:right-4 z-50 p-2 md:p-4 bg-background/80 hover:bg-primary/90 text-primary hover:text-primary-foreground backdrop-blur-xl rounded-full shadow-[0_0_20px_rgba(var(--primary),0.2)] opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 transform md:translate-x-4 md:group-hover:translate-x-0"
+              className="absolute right-3 md:right-5 z-50 p-3 bg-surface border border-outline text-on-surface hover:border-primary hover:text-primary rounded-full shadow-md transition-colors cursor-pointer"
             >
-              <ChevronRight className="w-8 h-8" />
+              <ChevronRight className="w-6 h-6" />
             </button>
 
-            <div 
+            <div
               ref={scrollRef}
-              className={`flex gap-8 px-8 w-full overflow-x-auto no-scrollbar pb-8 ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+              className={`flex gap-6 px-8 w-full overflow-x-auto no-scrollbar py-6 ${
+                isDragging ? "cursor-grabbing" : "cursor-grab"
+              }`}
               onPointerDown={(e) => {
                 setIsAutoPlaying(false);
                 setIsDragging(true);
@@ -164,28 +182,31 @@ export default function ScreenshotsModal({ isOpen, onClose, screenshots, project
               }}
             >
               {duplicatedScreenshots.map((src, index) => (
-                <div 
-                  key={index} 
-                  className="shrink-0 w-[85vw] md:w-[70vw] lg:w-[60vw] aspect-video rounded-xl overflow-hidden border-2 border-primary/20 shadow-2xl"
+                <div
+                  key={index}
+                  className="shrink-0 w-[85vw] md:w-[70vw] lg:w-[60vw] aspect-video rounded-xl overflow-hidden border border-outline bg-surface shadow-sm"
                 >
-                  <img 
-                    src={src} 
-                    alt={`Screenshot ${index}`} 
-                    className="w-full h-full object-contain bg-muted/20"
+                  <img
+                    src={src}
+                    alt={`${projectTitle} screenshot ${index + 1}`}
+                    className="w-full h-full object-contain bg-surface-container-low"
                   />
                 </div>
               ))}
             </div>
           </div>
-          
-          {/* Footer instruction / Close button */}
-          <div className="p-6 text-center border-t border-border/50 bg-background/50 flex flex-col items-center gap-4">
-            <p className="text-muted-foreground text-sm">
-              {isAutoPlaying ? "Auto-scrolling... Click and hold an image to pause." : "Paused. Release to resume scrolling."}
+
+          {/* Footer */}
+          <div className="px-6 py-4 border-t border-outline bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p className="font-body text-xs text-on-surface-variant">
+              {isAutoPlaying
+                ? "Auto-scrolling gallery. Click and drag an image to pause."
+                : "Paused. Release to resume scrolling."}
             </p>
-            <button 
+            <button
+              type="button"
               onClick={onClose}
-              className="px-8 py-3 bg-primary text-primary-foreground font-bold rounded-lg hover:bg-primary/90 transition-colors shadow-lg hover:shadow-primary/25"
+              className="px-5 py-2 bg-primary text-on-primary font-body text-sm font-medium rounded-lg hover:bg-secondary transition-colors cursor-pointer"
             >
               Close Gallery
             </button>

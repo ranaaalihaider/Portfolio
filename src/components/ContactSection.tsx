@@ -1,115 +1,132 @@
 "use client";
 
 import { personalInfo } from "@/data/portfolio";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { FaGithub as Github, FaLinkedin as Linkedin, FaWhatsapp as Whatsapp } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 export default function ContactSection() {
+  const whatsappUrl = `https://wa.me/${personalInfo.phone.replace(
+    /[^0-9]/g,
+    ""
+  )}?text=Hey%20Ali%20Haider%20we%20want%20to%20hire%20you`;
+
+  const githubDisplay = personalInfo.github
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
+
+  const linkedinDisplay = personalInfo.linkedin
+    .replace(/^https?:\/\/(www\.)?linkedin\.com\//, "")
+    .replace(/\/+$/, "");
+
   return (
-    <section id="contact" className="py-20 border-t border-border/50">
-      <div className="max-w-4xl mx-auto px-4 md:px-0">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="text-sm uppercase font-bold tracking-widest text-center text-muted-foreground mb-4">
-            Get In Touch
-          </p>
-          <h2 className="text-center lg:text-4xl text-3xl font-bold mb-16">
-            Contact <span className="text-primary">Me</span>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="py-12 lg:py-20 bg-surface-container-low"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left CTA Column (6 cols) */}
+        <div className="lg:col-span-6 flex flex-col gap-4">
+          <h2
+            id="contact-heading"
+            className="font-headline text-[26px] leading-[32px] lg:text-[36px] lg:leading-[44px] font-semibold tracking-[-0.5px] text-on-surface text-balance"
+          >
+            Let&apos;s build something practical together.
           </h2>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-10">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="space-y-8"
-          >
-            <h3 className="text-2xl font-bold">Let&apos;s build something great together.</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              I&apos;m currently available for freelance projects and full-time opportunities.
-              Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
-            </p>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <a href={`mailto:${personalInfo.email}`} className="font-medium hover:text-primary transition-colors">
-                    {personalInfo.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Phone</p>
-                  <a href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`} className="font-medium hover:text-primary transition-colors">
-                    {personalInfo.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Location</p>
-                  <p className="font-medium">{personalInfo.location}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-4 pt-4">
-              <a href={personalInfo.github} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300">
-                <Github className="w-5 h-5" />
-              </a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="bg-card p-10 rounded-2xl border border-border shadow-sm flex flex-col items-center justify-center text-center space-y-6"
-          >
-            <div className="w-20 h-20 bg-blue-500/10 text-blue-500 rounded-full flex items-center justify-center mb-2">
-              <Whatsapp className="w-10 h-10" />
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold mb-2">Prefer WhatsApp?</h3>
-              <p className="text-muted-foreground mb-8">
-                Send me a direct message and I&apos;ll reply instantly.
-              </p>
-            </div>
-            
-            <a 
-              href={`https://wa.me/${personalInfo.phone.replace(/[^0-9]/g, '')}?text=Hey%20Ali%20Haider%20we%20want%20to%20hire%20you`}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full py-4 px-6 bg-blue-500 text-white rounded-xl font-bold text-lg hover:bg-blue-600 transition-all duration-300 shadow-lg hover:shadow-blue-500/30 flex items-center justify-center gap-3 group"
+          <p className="font-body text-[15px] lg:text-[17px] leading-[26px] text-on-surface-variant max-w-prose text-pretty">
+            Available for freelance projects, full-stack web engineering, custom
+            business software, and product collaborations. Reach out directly
+            through any channel below.
+          </p>
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body font-medium text-sm transition-colors duration-180 hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <Whatsapp className="w-6 h-6 group-hover:scale-110 transition-transform" />
-              Chat on WhatsApp
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>Send an Email</span>
             </a>
-          </motion.div>
+          </div>
+        </div>
+
+        {/* Right Interactive Contact Cards Grid (6 cols) */}
+        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="bg-surface-container border border-outline rounded-xl p-6 shadow-sm flex items-center justify-between gap-4 transition-all duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary"
+          >
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className="font-label text-xs font-medium text-secondary">
+                Email
+              </span>
+              <span className="font-body text-[15px] font-semibold text-on-surface truncate">
+                {personalInfo.email}
+              </span>
+            </div>
+            <ArrowUpRight
+              className="w-5 h-5 text-primary shrink-0"
+              aria-hidden="true"
+            />
+          </a>
+
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-surface-container border border-outline rounded-xl p-6 shadow-sm flex items-center justify-between gap-4 transition-all duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary"
+          >
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className="font-label text-xs font-medium text-secondary">
+                GitHub
+              </span>
+              <span className="font-body text-[15px] font-semibold text-on-surface truncate">
+                {githubDisplay}
+              </span>
+            </div>
+            <ArrowUpRight
+              className="w-5 h-5 text-primary shrink-0"
+              aria-hidden="true"
+            />
+          </a>
+
+          <a
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-surface-container border border-outline rounded-xl p-6 shadow-sm flex items-center justify-between gap-4 transition-all duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary"
+          >
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className="font-label text-xs font-medium text-secondary">
+                LinkedIn
+              </span>
+              <span className="font-body text-[15px] font-semibold text-on-surface truncate">
+                {linkedinDisplay}
+              </span>
+            </div>
+            <ArrowUpRight
+              className="w-5 h-5 text-primary shrink-0"
+              aria-hidden="true"
+            />
+          </a>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-surface-container border border-outline rounded-xl p-6 shadow-sm flex items-center justify-between gap-4 transition-all duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary"
+          >
+            <div className="flex flex-col gap-1 min-w-0">
+              <span className="font-label text-xs font-medium text-secondary">
+                WhatsApp
+              </span>
+              <span className="font-body text-[15px] font-semibold text-on-surface truncate">
+                {personalInfo.phone}
+              </span>
+            </div>
+            <ArrowUpRight
+              className="w-5 h-5 text-primary shrink-0"
+              aria-hidden="true"
+            />
+          </a>
         </div>
       </div>
     </section>

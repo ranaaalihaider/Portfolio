@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import {
+  Instrument_Sans,
+  Spline_Sans_Mono,
+  Wix_Madefor_Display,
+} from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
 import VisitorTracker from "@/components/VisitorTracker";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -11,14 +14,29 @@ import {
   getWebsiteSchema,
 } from "@/lib/structured-data";
 
-const inter = Inter({
+const wixDisplay = Wix_Madefor_Display({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700"],
+  variable: "--font-wix-display",
+  display: "swap",
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+
+const splineSansMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-spline-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,7 +90,7 @@ export const metadata: Metadata = {
       {
         url: absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png"),
         width: 1200,
-        height: 675,
+        height: 750,
         alt: "Ali Haider — Software Engineer & Product Studio featuring PPT Remote and Mouse",
       },
     ],
@@ -99,9 +117,13 @@ export default function RootLayout({
   ];
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${wixDisplay.variable} ${instrumentSans.variable} ${splineSansMono.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <body
-        className={`${inter.variable} font-sans antialiased bg-[var(--background)] text-[var(--foreground)] overflow-x-hidden w-full`}
+        className="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden w-full"
         suppressHydrationWarning
       >
         <script
@@ -111,7 +133,6 @@ export default function RootLayout({
           }}
         />
         <VisitorTracker />
-        <CustomCursor />
         <ScrollProgress />
         <div className="w-full overflow-x-hidden min-h-screen">{children}</div>
       </body>

@@ -1,52 +1,86 @@
 "use client";
 
 import { personalInfo } from "@/data/portfolio";
-import { motion } from "framer-motion";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 border-t border-border/50">
-      <div className="max-w-4xl mx-auto px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="text-sm uppercase font-bold tracking-widest text-center text-muted-foreground mb-4">
-            Discover
-          </p>
-          <h2 className="text-center lg:text-4xl text-3xl font-bold mb-10">
-            About <span className="text-primary">Me</span>
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="py-12 lg:py-20 bg-surface-container-low border-b border-outline-variant"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Left Bio Column (7 cols) */}
+        <div className="lg:col-span-7 flex flex-col gap-4">
+          <h2
+            id="about-heading"
+            className="font-headline text-[26px] leading-[32px] lg:text-[36px] lg:leading-[44px] font-semibold tracking-[-0.5px] text-on-surface"
+          >
+            About Me
           </h2>
-        </motion.div>
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-card p-8 md:p-10 rounded-2xl border border-border shadow-sm"
-        >
-          <div className="space-y-6 text-foreground/80 leading-relaxed text-lg">
+          <div className="flex flex-col gap-4">
             {personalInfo.about.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
+              <p
+                key={index}
+                className="font-body text-[15px] leading-[24px] text-on-surface-variant text-pretty"
+              >
+                {paragraph}
+              </p>
             ))}
           </div>
-          
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-border">
-            <div>
-              <h3 className="font-bold text-lg mb-2">Education</h3>
-              <p className="font-medium">{personalInfo.degree}</p>
-              <p className="text-muted-foreground">{personalInfo.university}</p>
-              <p className="text-sm text-primary mt-1">{personalInfo.studyPeriod}</p>
+        </div>
+
+        {/* Right Developer Profile Card (5 cols) */}
+        <aside className="lg:col-span-5 bg-card-blue border border-outline rounded-xl p-6 shadow-sm flex flex-col gap-5">
+          <h3 className="font-headline text-xl font-semibold text-on-surface border-b border-outline-variant pb-3">
+            Developer Profile
+          </h3>
+          <dl className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <dt className="font-label text-xs font-medium text-secondary">
+                Education
+              </dt>
+              <dd className="font-body text-[15px] font-medium text-on-surface">
+                {personalInfo.degree}
+              </dd>
+              <dd className="font-body text-sm text-on-surface-variant">
+                {personalInfo.university} ({personalInfo.studyPeriod})
+              </dd>
             </div>
-            <div>
-              <h3 className="font-bold text-lg mb-2">Location</h3>
-              <p className="font-medium">{personalInfo.location}</p>
+
+            <div className="flex flex-col gap-1">
+              <dt className="font-label text-xs font-medium text-secondary">
+                Role &amp; Focus
+              </dt>
+              <dd className="font-body text-[15px] text-on-surface">
+                {personalInfo.title}
+              </dd>
             </div>
-          </div>
-        </motion.div>
+
+            <div className="flex flex-col gap-1">
+              <dt className="font-label text-xs font-medium text-secondary">
+                Location
+              </dt>
+              <dd className="font-body text-[15px] text-on-surface">
+                {personalInfo.location}
+              </dd>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <dt className="font-label text-xs font-medium text-secondary">
+                Direct Contact
+              </dt>
+              <dd className="font-body text-[15px] text-on-surface">
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="hover:text-primary transition-colors"
+                >
+                  {personalInfo.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
   );

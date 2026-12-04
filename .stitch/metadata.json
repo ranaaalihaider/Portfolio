@@ -1,0 +1,24 @@
+{
+  "projectId": "14409297149460512182",
+  "title": "Developer Portfolio & Product Showcase",
+  "designSystemName": "Ali Haider — Portfolio & Products Design System",
+  "Last Sync Time": "2026-12-04T06:00:00+05:00",
+  "screens": {
+    "desktop": {
+      "id": "node_16925247091273259545",
+      "label": "Ali Haider Portfolio — Desktop",
+      "sourceScreen": "projects/14409297149460512182/screens/node_16925247091273259545",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 5133
+    },
+    "mobile": {
+      "id": "node_6018767167045257863",
+      "label": "Ali Haider Portfolio — Mobile",
+      "sourceScreen": "projects/14409297149460512182/screens/node_6018767167045257863",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 5069
+    }
+  }
+}

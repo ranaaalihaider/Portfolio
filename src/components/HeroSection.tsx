@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { personalInfo } from "@/data/portfolio";
-import { liveProducts } from "@/data/products";
-import { ArrowRight, FileText, Layers, Mail } from "lucide-react";
-import {
-  FaGithub as Github,
-  FaLinkedin as Linkedin,
-  FaWhatsapp as Whatsapp,
-} from "react-icons/fa";
-import { motion } from "framer-motion";
+import { ArrowDown, Code2, FileText, Mail, User } from "lucide-react";
 
 export default function HeroSection() {
   const whatsappUrl = `https://wa.me/${personalInfo.phone.replace(
@@ -19,151 +12,157 @@ export default function HeroSection() {
 
   return (
     <section
-      className="grid lg:grid-cols-12 grid-cols-1 items-center gap-10 lg:gap-12 lg:text-left text-center py-12 md:py-16 max-w-6xl mx-auto"
       id="home"
+      className="py-12 lg:py-20 bg-surface border-b border-outline-variant overflow-hidden"
     >
-      {/* Profile Column */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45 }}
-        className="lg:col-span-5 lg:order-1 order-1 flex justify-center lg:justify-start relative"
-      >
-        <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border border-border bg-card p-1.5 shadow-xl shadow-black/30">
-          <div className="w-full h-full bg-muted rounded-xl overflow-hidden relative">
-            <img
-              src="/Profile.png"
-              alt={`${personalInfo.name} — Software Engineer`}
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.onerror = null;
-                target.src =
-                  "https://ui-avatars.com/api/?name=Ali+Haider&size=512&background=3b82f6&color=fff";
-              }}
-            />
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Copy Column */}
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="hero-enter-1 flex flex-col gap-3">
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container border border-outline">
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              <span className="font-label text-xs font-medium text-on-primary-container">
+                {personalInfo.name} · Software Engineer
+              </span>
+            </div>
+
+            <h1 className="font-display text-[32px] leading-[38px] tracking-[-0.5px] lg:text-[52px] lg:leading-[60px] lg:tracking-[-1px] font-bold text-on-surface text-balance">
+              {personalInfo.taglines[0]}.
+            </h1>
           </div>
-        </div>
-      </motion.div>
 
-      {/* Editorial Copy Column */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="lg:col-span-7 lg:order-2 order-2 space-y-5"
-      >
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border text-xs w-fit mx-auto lg:mx-0">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="text-muted-foreground font-medium">
-            Software Engineer &amp; Independent Product Builder
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-primary font-medium text-sm tracking-wide">
-            Hi, I&apos;m {personalInfo.name}
+          <p className="hero-enter-2 font-body text-[15px] leading-[24px] lg:text-[17px] lg:leading-[27px] text-on-surface-variant max-w-prose text-pretty">
+            {personalInfo.shortIntro}
           </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-foreground leading-[1.15]">
-            {personalInfo.taglines[0]}
-          </h1>
-        </div>
 
-        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
-          {personalInfo.shortIntro}
-        </p>
+          <div className="hero-enter-3 flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="#products"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body font-medium text-sm transition-colors duration-180 ease-out hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span>Explore My Products</span>
+              <ArrowDown className="w-4 h-4" aria-hidden="true" />
+            </Link>
 
-        {/* Compact Metrics Row */}
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm py-2 border-y border-border/60">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-foreground tabular-nums text-base">
-              3+
-            </span>
-            <span className="text-muted-foreground">Years Experience</span>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container border border-outline text-on-surface font-body font-medium text-sm transition-colors duration-180 ease-out hover:bg-surface-container-low hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span>Let&apos;s Work Together</span>
+            </a>
+
+            <a
+              href="/cv.pdf"
+              download="Ali_Haider_Resume.pdf"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface-variant font-body font-medium text-sm transition-colors duration-180 ease-out hover:border-primary hover:text-primary"
+            >
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-foreground tabular-nums text-base">
-              10+
-            </span>
-            <span className="text-muted-foreground">Client Projects</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-teal-400 tabular-nums text-base">
-              {liveProducts.length}
-            </span>
-            <span className="text-muted-foreground">
-              Live Software {liveProducts.length === 1 ? "Product" : "Products"}
-            </span>
-          </div>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap gap-3 justify-center lg:justify-start pt-1">
-          <Link
-            href="#products"
-            className="inline-flex items-center justify-center gap-2 rounded-lg font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors h-10 px-5 text-sm"
-          >
-            <Layers className="h-4 w-4" />
-            <span>Explore Products</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg font-medium bg-card border border-border text-foreground hover:border-primary/50 hover:text-primary transition-colors h-10 px-5 text-sm"
-          >
-            <Whatsapp className="h-4 w-4" />
-            <span>Let&apos;s Talk</span>
-          </a>
-          <a
-            href="/cv.pdf"
-            download="Ali_Haider_Resume.pdf"
-            className="inline-flex items-center justify-center gap-2 rounded-lg font-medium bg-transparent border border-border/80 text-muted-foreground hover:text-foreground hover:border-border transition-colors h-10 px-4 text-sm"
-          >
-            <FileText className="h-4 w-4" />
-            <span>Resume</span>
-          </a>
-        </div>
-
-        {/* Social Links */}
-        <ul className="flex justify-center lg:justify-start items-center gap-2.5 pt-2">
-          <li>
+          <div className="hero-enter-3 flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-outline-variant">
             <a
               href={personalInfo.github}
               target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub Profile"
-              className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors duration-180"
             >
-              <Github className="w-4 h-4" />
+              <Code2 className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span className="font-label text-xs font-medium">GitHub</span>
             </a>
-          </li>
-          <li>
+
             <a
               href={personalInfo.linkedin}
               target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn Profile"
-              className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors duration-180"
             >
-              <Linkedin className="w-4 h-4" />
+              <User className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span className="font-label text-xs font-medium">LinkedIn</span>
             </a>
-          </li>
-          <li>
+
             <a
               href={`mailto:${personalInfo.email}`}
-              aria-label="Send Email"
-              className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+              className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors duration-180"
             >
-              <Mail className="w-4 h-4" />
+              <Mail className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span className="font-label text-xs font-medium">Email</span>
             </a>
-          </li>
-        </ul>
-      </motion.div>
+
+            <span className="font-label text-xs text-on-surface-variant">
+              Web · Mobile · Desktop · AI/ML
+            </span>
+          </div>
+        </div>
+
+        {/* Portrait Column with Kinetic SVG Orbit Frame */}
+        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <div className="relative w-full max-w-sm">
+            <svg
+              viewBox="0 0 400 480"
+              className="absolute -inset-3 w-[calc(100%+24px)] h-[calc(100%+24px)] sm:-inset-6 sm:w-[calc(100%+48px)] sm:h-[calc(100%+48px)] pointer-events-none text-outline"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="200"
+                cy="240"
+                r="175"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="6 8"
+                className="orbit-ring"
+              />
+              <circle
+                cx="200"
+                cy="240"
+                r="142"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="2 10"
+                className="orbit-ring-reverse"
+              />
+              <circle
+                cx="200"
+                cy="65"
+                r="4"
+                className="fill-primary orbit-ring"
+              />
+              <circle
+                cx="342"
+                cy="240"
+                r="3.5"
+                className="fill-secondary orbit-ring-reverse"
+              />
+            </svg>
+
+            <div className="relative bg-surface-container border border-outline rounded-xl p-2 shadow-sm transition-transform duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1">
+              <img
+                src="/Profile.png"
+                alt={`Portrait of ${personalInfo.name}, Software Engineer`}
+                className="w-full aspect-[3/4] object-cover rounded-lg bg-surface-container-high"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.onerror = null;
+                  target.src =
+                    "https://ui-avatars.com/api/?name=Ali+Haider&size=512&background=1D4ED8&color=fff";
+                }}
+              />
+              <div className="pt-2.5 pb-1 px-1.5 flex items-center justify-between gap-2">
+                <span className="font-label text-xs font-medium text-on-surface">
+                  {personalInfo.name}
+                </span>
+                <span className="font-label text-xs font-medium text-secondary">
+                  Full-Stack &amp; Products
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

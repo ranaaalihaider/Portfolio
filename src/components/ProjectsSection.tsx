@@ -1,32 +1,36 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { projects } from "@/data/portfolio";
-import { ExternalLink, Folder } from "lucide-react";
-import { FaGithub as Github } from "react-icons/fa";
-import { motion, AnimatePresence } from "framer-motion";
-import TiltCard from "./TiltCard";
+import { ArrowUpRight, Code2, Folder, Images } from "lucide-react";
 import ScreenshotsModal from "./ScreenshotsModal";
-import { useState, useMemo } from "react";
 
 const CATEGORIES = ["All", "Web & SaaS", "AI & Analytics", "Java / Desktop"];
 
 export default function ProjectsSection() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [activeProject, setActiveProject] = useState<typeof projects[0] | null>(null);
+  const [activeProject, setActiveProject] = useState<
+    (typeof projects)[0] | null
+  >(null);
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const handleOpenScreenshots = (project: typeof projects[0]) => {
+  const handleOpenScreenshots = (project: (typeof projects)[0]) => {
     setActiveProject(project);
     setModalOpen(true);
   };
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return projects;
-    
+
     return projects.filter((project) => {
       const techString = project.technologies.join(" ").toLowerCase();
       if (activeCategory === "Web & SaaS") {
-        return techString.includes("node") || techString.includes("php") || techString.includes("laravel") || project.technologies.length === 0;
+        return (
+          techString.includes("node") ||
+          techString.includes("php") ||
+          techString.includes("laravel") ||
+          project.technologies.length === 0
+        );
       }
       if (activeCategory === "AI & Analytics") {
         return techString.includes("python") || techString.includes("ai");
@@ -39,145 +43,166 @@ export default function ProjectsSection() {
   }, [activeCategory]);
 
   return (
-    <section id="projects" className="py-20 border-t border-border/50">
-      <div className="max-w-6xl mx-auto px-4 md:px-0">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="text-sm uppercase font-bold tracking-widest text-center text-muted-foreground mb-4">
-            Portfolio
-          </p>
-          <h2 className="text-center lg:text-4xl text-3xl font-bold mb-10">
-            Featured <span className="text-primary">Projects</span>
-          </h2>
-        </motion.div>
-
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {CATEGORIES.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                activeCategory === category 
-                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" 
-                : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-              }`}
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="py-12 lg:py-20 bg-surface border-b border-outline-variant"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+        {/* Header + Category Filter Pills */}
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <h2
+              id="projects-heading"
+              className="font-headline text-[26px] leading-[32px] lg:text-[36px] lg:leading-[44px] font-semibold tracking-[-0.5px] text-on-surface"
             >
-              {category}
-            </button>
-          ))}
+              Featured Projects
+            </h2>
+            <p className="font-body text-[15px] lg:text-[17px] text-on-surface-variant max-w-prose">
+              A selection of applications and solutions I&apos;ve designed and
+              developed.
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {CATEGORIES.map((category) => {
+              const isSelected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 rounded-full font-body font-medium text-sm transition-colors duration-180 ease-out cursor-pointer ${
+                    isSelected
+                      ? "bg-primary text-on-primary"
+                      : "bg-surface-container border border-outline text-on-surface-variant hover:border-primary hover:text-on-surface"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <motion.div 
-                layout
-                key={project.id} 
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.4 }}
-                style={{ perspective: 1000 }}
-                className="h-full"
-              >
-                <TiltCard className="h-full group rounded-2xl border border-border bg-card overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col">
-                  {/* Project Image/Preview */}
-                  <div className="relative aspect-video w-full bg-muted/30 overflow-hidden shrink-0 border-b border-border/50">
-                    {project.screenshots && project.screenshots.length > 0 ? (
-                      <img 
-                        src={project.screenshots[0]} 
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {filteredProjects.map((project) => (
+            <article
+              key={project.id}
+              className="group h-full bg-surface-container border border-outline rounded-xl overflow-hidden flex flex-col justify-between shadow-sm transition-all duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-primary"
+            >
+              <div>
+                {/* Preview Image */}
+                <div className="overflow-hidden border-b border-outline bg-surface-container-low h-48 relative">
+                  {project.screenshots && project.screenshots.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => handleOpenScreenshots(project)}
+                      aria-label={`View screenshots for ${project.title}`}
+                      className="block w-full h-full cursor-pointer"
+                    >
+                      <img
+                        src={project.screenshots[0]}
                         alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-380 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       />
+                    </button>
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <Folder className="w-12 h-12 text-outline" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Details */}
+                <div className="p-6 flex flex-col gap-2.5">
+                  <span className="font-label text-xs font-medium text-secondary">
+                    {project.type}
+                  </span>
+                  <h3 className="font-headline text-xl font-semibold text-on-surface">
+                    {project.title}
+                  </h3>
+                  <p className="font-body text-[15px] leading-[23px] text-on-surface-variant line-clamp-3">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {project.technologies.length > 0 ? (
+                      project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-label text-xs px-2 py-0.5 rounded bg-surface-container-low border border-outline text-on-surface-variant"
+                        >
+                          {tech}
+                        </span>
+                      ))
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Folder className="w-16 h-16 text-muted-foreground/30 transition-transform duration-700 group-hover:scale-110 group-hover:text-primary/50" />
-                      </div>
+                      <span className="font-label text-xs px-2 py-0.5 rounded bg-surface-container-low border border-outline text-on-surface-variant">
+                        Full-Stack
+                      </span>
                     )}
-                    <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500" />
-                    
-                    {/* Floating Type Badge */}
-                    <div className="absolute top-4 right-4 backdrop-blur-md bg-background/70 border border-border/50 text-primary px-3 py-1 rounded-full text-xs font-semibold shadow-sm max-w-[80%] truncate">
-                      {project.type}
-                    </div>
+                    {project.technologies.length > 4 && (
+                      <span className="font-label text-xs px-2 py-0.5 rounded bg-surface-container-low border border-outline text-on-surface-variant">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
                   </div>
+                </div>
+              </div>
 
-                  {/* Project Details */}
-                  <div className="p-6 flex flex-col grow">
-                    <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">{project.title}</h3>
-                    
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-3">
-                      {project.description}
-                    </p>
+              {/* Action Footer */}
+              <footer className="px-6 py-4 border-t border-outline-variant flex flex-wrap items-center gap-5">
+                {project.screenshots && project.screenshots.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenScreenshots(project)}
+                    className="inline-flex items-center gap-1.5 font-body font-medium text-sm text-primary hover:text-secondary transition-colors duration-180 cursor-pointer"
+                  >
+                    <Images className="w-4 h-4" aria-hidden="true" />
+                    <span>Screenshots</span>
+                  </button>
+                )}
 
-                    <div className="mt-auto">
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {project.technologies.length > 0 ? project.technologies.slice(0, 4).map((tech, i) => (
-                          <span key={i} className="text-[11px] font-medium px-2 py-1 rounded-md bg-primary/10 text-primary border border-primary/20">
-                            {tech}
-                          </span>
-                        )) : (
-                           <span className="text-[11px] font-medium px-2 py-1 rounded-md bg-primary/10 text-primary border border-primary/20">Various</span>
-                        )}
-                        {project.technologies.length > 4 && (
-                          <span className="text-[11px] font-medium px-2 py-1 rounded-md bg-muted text-muted-foreground border border-border">
-                            +{project.technologies.length - 4}
-                          </span>
-                        )}
-                      </div>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-body font-medium text-sm text-on-surface-variant hover:text-primary transition-colors duration-180"
+                  >
+                    <span>GitHub</span>
+                    <Code2 className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
 
-                      <div className="flex items-center gap-4 pt-4 border-t border-border/50">
-                        {project.screenshots && project.screenshots.length > 0 && (
-                          <button 
-                            onClick={() => handleOpenScreenshots(project)}
-                            className="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors cursor-pointer"
-                          >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                            Screenshots
-                          </button>
-                        )}
-                        {project.github && (
-                          <a 
-                            href={project.github} 
-                            target="_blank" 
-                            rel="noreferrer"
-                            className="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors"
-                          >
-                            <Github className="w-4 h-4" />
-                            Code
-                          </a>
-                        )}
-                        {project.link && (
-                          <a 
-                            href={project.link} 
-                            target="_blank" 
-                            rel="noreferrer"
-                            className="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Demo
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-body font-medium text-sm text-on-surface-variant hover:text-on-surface transition-colors duration-180"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
+              </footer>
+            </article>
+          ))}
+        </div>
       </div>
 
-      <ScreenshotsModal 
-        isOpen={modalOpen} 
-        onClose={() => setModalOpen(false)} 
-        screenshots={activeProject?.screenshots || []} 
-        projectTitle={activeProject?.title || ""} 
+      <ScreenshotsModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        screenshots={activeProject?.screenshots || []}
+        projectTitle={activeProject?.title || ""}
       />
     </section>
   );

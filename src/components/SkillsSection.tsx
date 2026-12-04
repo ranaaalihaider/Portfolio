@@ -1,194 +1,166 @@
 "use client";
 
+import { useState } from "react";
 import { skills } from "@/data/portfolio";
-import { motion } from "framer-motion";
-import { 
-  Code2, 
-  Server, 
-  Database, 
-  Smartphone, 
-  Bot, 
-  Wrench 
+import {
+  BrainCircuit,
+  Code2,
+  Database,
+  Globe,
+  Server,
+  Smartphone,
+  Wrench,
 } from "lucide-react";
 
-const iconMap: Record<string, React.ElementType> = {
-  Frontend: Code2,
-  Backend: Server,
-  Databases: Database,
-  MobileDevelopment: Smartphone,
-  ProgrammingLanguages: Code2,
-  AIML: Bot,
-  ToolsPlatforms: Wrench,
-};
+type DomainFilter = "all" | "client" | "server";
 
-const planets = [
-  { id: "Frontend", radius: 160, angle: 0, duration: 40 },
-  { id: "Backend", radius: 160, angle: 180, duration: 40 },
-  
-  { id: "Databases", radius: 280, angle: 0, duration: 60 },
-  { id: "MobileDevelopment", radius: 280, angle: 120, duration: 60 },
-  { id: "ToolsPlatforms", radius: 280, angle: 240, duration: 60 },
-  
-  { id: "ProgrammingLanguages", radius: 400, angle: 90, duration: 80 },
-  { id: "AIML", radius: 400, angle: 270, duration: 80 },
+interface SkillGroupConfig {
+  key: keyof typeof skills;
+  label: string;
+  domains: Array<"client" | "server">;
+  icon: React.ElementType;
+  surfaceClass: string;
+}
+
+const SKILL_GROUPS: SkillGroupConfig[] = [
+  {
+    key: "Frontend",
+    label: "Frontend",
+    domains: ["client"],
+    icon: Globe,
+    surfaceClass: "bg-card-blue",
+  },
+  {
+    key: "Backend",
+    label: "Backend",
+    domains: ["server"],
+    icon: Server,
+    surfaceClass: "bg-card-cyan",
+  },
+  {
+    key: "MobileDevelopment",
+    label: "Mobile",
+    domains: ["client"],
+    icon: Smartphone,
+    surfaceClass: "bg-surface-container",
+  },
+  {
+    key: "ProgrammingLanguages",
+    label: "Languages",
+    domains: ["client", "server"],
+    icon: Code2,
+    surfaceClass: "bg-surface-container",
+  },
+  {
+    key: "Databases",
+    label: "Databases",
+    domains: ["server"],
+    icon: Database,
+    surfaceClass: "bg-surface-container",
+  },
+  {
+    key: "AIML",
+    label: "AI & ML",
+    domains: ["server"],
+    icon: BrainCircuit,
+    surfaceClass: "bg-surface-container",
+  },
+  {
+    key: "ToolsPlatforms",
+    label: "Tools & Cloud",
+    domains: ["client", "server"],
+    icon: Wrench,
+    surfaceClass: "bg-surface-container",
+  },
+];
+
+const TABS: Array<{ id: DomainFilter; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "client", label: "Client & Mobile" },
+  { id: "server", label: "Backend & Cloud" },
 ];
 
 export default function SkillsSection() {
+  const [activeDomain, setActiveDomain] = useState<DomainFilter>("all");
+
+  const visibleGroups = SKILL_GROUPS.filter(
+    (group) => activeDomain === "all" || group.domains.includes(activeDomain)
+  );
+
   return (
-    <section id="skills" className="py-24 border-t border-border/50 relative overflow-hidden bg-background">
-      {/* Deep Space Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-primary/5 rounded-full blur-[150px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 text-center"
-        >
-          <p className="text-sm uppercase font-bold tracking-widest text-primary mb-2">
-            The Skill Universe
-          </p>
-          <h2 className="lg:text-5xl text-4xl font-black tracking-tight">
-            Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-300">Ecosystem</span>
-          </h2>
-        </motion.div>
-        
-        {/* === DESKTOP SOLAR SYSTEM === */}
-        <div className="hidden lg:flex relative w-full h-[900px] items-center justify-center overflow-visible">
-          
-          {/* Orbital Rings */}
-          <div className="absolute w-[320px] h-[320px] rounded-full border border-primary/20 border-dashed" />
-          <div className="absolute w-[560px] h-[560px] rounded-full border border-primary/10 border-dashed" />
-          <div className="absolute w-[800px] h-[800px] rounded-full border border-primary/5 border-dashed" />
-
-          {/* Core (Sun) */}
-          <div className="absolute z-20 flex flex-col items-center justify-center w-32 h-32 bg-card rounded-full border-4 border-primary shadow-[0_0_50px_rgba(var(--primary),0.5)]">
-            <span className="font-black text-xl text-primary">CORE</span>
-            <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping opacity-20" />
+    <section
+      id="skills"
+      aria-labelledby="ecosystem-heading"
+      className="py-12 lg:py-20 bg-surface border-b border-outline-variant"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+        {/* Header + Domain Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h2
+              id="ecosystem-heading"
+              className="font-headline text-[26px] leading-[32px] lg:text-[36px] lg:leading-[44px] font-semibold tracking-[-0.5px] text-on-surface"
+            >
+              Technical Ecosystem
+            </h2>
+            <p className="font-body text-[15px] lg:text-[17px] text-on-surface-variant max-w-prose">
+              Structured stack of languages, frameworks, and tools I use to ship
+              reliable software.
+            </p>
           </div>
 
-          {/* Planets */}
-          {planets.map((planet) => {
-            const Icon = iconMap[planet.id] || Wrench;
-            const categorySkills = skills[planet.id as keyof typeof skills];
-            const formattedCategory = planet.id.replace(/([A-Z])/g, ' $1').trim();
-
-            return (
-              <motion.div
-                key={planet.id}
-                className="absolute top-1/2 left-1/2 w-0 h-0 z-30"
-                animate={{ rotate: [planet.angle, planet.angle + 360] }}
-                transition={{ repeat: Infinity, duration: planet.duration, ease: "linear" }}
-              >
-                {/* Positioned on the orbital path */}
-                <div 
-                  className="absolute" 
-                  style={{ top: -planet.radius, left: 0 }}
+          <div
+            role="tablist"
+            aria-label="Ecosystem domains"
+            className="flex flex-wrap gap-1 bg-surface-container-low p-1 rounded-lg border border-outline self-start md:self-end"
+          >
+            {TABS.map((tab) => {
+              const isSelected = activeDomain === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveDomain(tab.id)}
+                  className={`px-3 py-1.5 rounded-md font-body font-medium text-sm transition-colors duration-180 cursor-pointer ${
+                    isSelected
+                      ? "bg-surface text-on-surface shadow-xs border border-outline-variant"
+                      : "text-on-surface-variant hover:text-on-surface"
+                  }`}
                 >
-                  {/* Counter-rotation to keep content upright */}
-                  <motion.div
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    animate={{ rotate: [-planet.angle, -planet.angle - 360] }}
-                    transition={{ repeat: Infinity, duration: planet.duration, ease: "linear" }}
-                  >
-                    <div className="group relative flex items-center justify-center">
-                      
-                      {/* The Planet Pill */}
-                      <div className="px-5 py-3 rounded-full bg-card/90 backdrop-blur-xl border border-primary/40 shadow-[0_0_20px_rgba(var(--primary),0.1)] flex items-center gap-3 cursor-crosshair group-hover:border-primary group-hover:shadow-[0_0_30px_rgba(var(--primary),0.5)] transition-all duration-300 z-10 whitespace-nowrap">
-                        <Icon className="w-6 h-6 text-primary group-hover:scale-110 transition-transform duration-300 shrink-0" />
-                        <span className="font-bold text-sm tracking-wide text-foreground shrink-0">{formattedCategory}</span>
-                        <div className="hidden md:flex gap-1.5 ml-2 border-l border-border/50 pl-3 items-center">
-                          {categorySkills.slice(0, 2).map((skill, i) => (
-                            <span key={i} className="text-[10px] uppercase font-bold text-muted-foreground bg-muted px-2 py-0.5 rounded-sm">
-                              {skill}
-                            </span>
-                          ))}
-                          {categorySkills.length > 2 && <span className="text-[10px] font-bold text-primary px-1 py-0.5">+{categorySkills.length - 2}</span>}
-                        </div>
-                      </div>
-
-                      {/* Expansion Panel (Appears on Hover) */}
-                      <div className="absolute top-1/2 left-1/2 -translate-y-1/2 translate-x-8 w-72 bg-card/95 backdrop-blur-3xl border border-primary/50 rounded-2xl p-6 opacity-0 scale-90 origin-left group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 pointer-events-none z-50">
-                        <h4 className="font-bold text-xl mb-4 text-foreground capitalize tracking-tight flex items-center gap-3">
-                          <Icon className="w-5 h-5 text-primary" />
-                          {formattedCategory}
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {categorySkills.map((skill, skillIndex) => (
-                            <span 
-                              key={skillIndex} 
-                              className="px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 text-xs font-semibold rounded-md"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                    </div>
-                  </motion.div>
-                </div>
-              </motion.div>
-            );
-          })}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* === MOBILE FALLBACK (Cards) === */}
-        <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-          {planets.map((planet) => {
-            const Icon = iconMap[planet.id] || Wrench;
-            const categorySkills = skills[planet.id as keyof typeof skills];
-            const formattedCategory = planet.id.replace(/([A-Z])/g, ' $1').trim();
-
+        {/* Ecosystem Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          {visibleGroups.map((group) => {
+            const Icon = group.icon;
+            const items = skills[group.key];
             return (
-              <div key={planet.id} className="bg-card/60 backdrop-blur-xl rounded-3xl p-6 border border-border/50 shadow-sm">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold capitalize">{formattedCategory}</h3>
+              <div
+                key={group.key}
+                className={`h-full ${group.surfaceClass} border border-outline rounded-xl p-6 shadow-sm flex flex-col gap-3 transition-colors duration-180 hover:border-primary`}
+              >
+                <div className="flex items-center gap-2 text-primary">
+                  <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <h3 className="font-headline text-base font-semibold text-on-surface">
+                    {group.label}
+                  </h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {categorySkills.map((skill, skillIndex) => (
-                    <span 
-                      key={skillIndex} 
-                      className="px-3 py-1.5 bg-background border border-border/50 text-foreground text-sm font-semibold rounded-lg shadow-sm"
-                    >
-                      {skill}
-                    </span>
+                <ul className="flex flex-col gap-1.5 font-label text-xs text-on-surface-variant">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             );
           })}
         </div>
-      </div>
-
-      {/* Infinite Marquee Ticker */}
-      <div className="relative mt-24 w-full flex overflow-hidden border-y border-border/20 bg-muted/20 py-6">
-        <motion.div 
-          className="flex whitespace-nowrap gap-12 px-4 items-center"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 50,
-              ease: "linear",
-            },
-          }}
-        >
-          {[...Object.values(skills).flat(), ...Object.values(skills).flat()].map((skill, idx) => (
-            <div key={idx} className="flex items-center gap-12">
-              <span className="text-2xl md:text-4xl font-black text-transparent hover:text-primary transition-colors duration-300 cursor-default" style={{ WebkitTextStroke: "1.5px rgba(148, 163, 184, 0.4)" }}>
-                {skill.toUpperCase()}
-              </span>
-              <span className="text-primary/40 text-2xl">•</span>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

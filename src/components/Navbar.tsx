@@ -7,11 +7,10 @@ import { personalInfo } from "@/data/portfolio";
 import { liveProducts } from "@/data/products";
 
 const NAV_LINKS = [
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Skills", href: "/#skills" },
   { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
+  { label: "Experience", href: "/#experience" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -52,27 +51,34 @@ export default function Navbar() {
   )}?text=Hey%20Ali%20Haider%20we%20want%20to%20hire%20you`;
 
   return (
-    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/70">
-      <div className="flex justify-between items-center h-16 container mx-auto px-4 md:px-8">
+    <header className="sticky top-0 z-40 bg-surface-container border-b border-outline">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+        {/* Brand Monogram */}
         <Link
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity"
           href="/"
           aria-label="Ali Haider — Home"
+          className="flex items-center gap-2.5 text-on-surface hover:text-primary transition-colors duration-180 ease-out"
         >
-          <span>
-            <span className="text-primary">A</span>li{" "}
-            <span className="text-primary">H</span>aider
+          <span className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-label text-xs font-medium tracking-wide">
+            AH
           </span>
-          <span className="hidden sm:inline-flex items-center rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-            Studio
+          <span className="font-headline font-semibold text-base text-on-surface">
+            {personalInfo.name}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-6"
           aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-6"
         >
+          <Link
+            href="/#home"
+            className="font-body font-medium text-sm text-on-surface hover:text-primary transition-colors duration-180 ease-out"
+          >
+            Home
+          </Link>
+
           {/* Products Dropdown */}
           <div
             ref={dropdownRef}
@@ -85,14 +91,14 @@ export default function Navbar() {
               onClick={() => setProductsOpen((prev) => !prev)}
               aria-expanded={productsOpen}
               aria-haspopup="menu"
-              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 py-2 font-body font-medium text-sm text-on-surface-variant hover:text-primary transition-colors duration-180 ease-out cursor-pointer"
             >
               <span>Products</span>
-              <span className="inline-flex items-center justify-center rounded-full bg-primary/15 text-primary px-1.5 py-0.2 text-[11px] font-semibold leading-4">
+              <span className="inline-flex items-center justify-center rounded-full bg-primary-container text-on-primary-container px-1.5 py-0.5 font-label text-[11px] font-medium leading-none">
                 {liveProducts.length}
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${
+                className={`w-3.5 h-3.5 transition-transform duration-180 ${
                   productsOpen ? "rotate-180 text-primary" : ""
                 }`}
               />
@@ -103,16 +109,16 @@ export default function Navbar() {
                 <div
                   role="menu"
                   aria-label="Software Products"
-                  className="rounded-xl border border-border bg-card/98 backdrop-blur-xl shadow-2xl shadow-black/50 overflow-hidden"
+                  className="rounded-xl border border-outline bg-surface shadow-lg overflow-hidden"
                 >
-                  <div className="px-4 py-2.5 border-b border-border/70 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <div className="px-4 py-2.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+                    <span className="font-label text-[11px] font-medium uppercase tracking-wider text-on-surface-variant">
                       Software Products
                     </span>
                     <Link
                       href="/#products"
                       onClick={() => setProductsOpen(false)}
-                      className="text-[11px] font-medium text-primary hover:underline"
+                      className="font-label text-[11px] font-medium text-primary hover:text-secondary transition-colors"
                     >
                       Showcase
                     </Link>
@@ -125,44 +131,44 @@ export default function Navbar() {
                         href={product.href}
                         role="menuitem"
                         onClick={() => setProductsOpen(false)}
-                        className="group flex items-start gap-3 rounded-lg p-2.5 hover:bg-muted/70 transition-colors"
+                        className="group flex items-start gap-3 rounded-lg p-2.5 hover:bg-surface-container transition-colors duration-180"
                       >
                         <img
                           src={product.logo}
                           alt={`${product.name} icon`}
                           width={36}
                           height={36}
-                          className="w-9 h-9 rounded-lg border border-border/80 bg-background shrink-0 object-contain p-0.5"
+                          className="w-9 h-9 rounded-lg border border-outline bg-surface-container-low shrink-0 object-contain p-0.5"
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                            <span className="font-headline text-sm font-semibold text-on-surface group-hover:text-primary transition-colors truncate">
                               {product.name}
                             </span>
-                            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                            <span className="font-label text-[11px] px-2 py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
                               {product.version}
                             </span>
                           </div>
-                          <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
+                          <p className="font-body text-xs text-on-surface-variant mt-0.5 line-clamp-1">
                             {product.shortName} · {product.platforms.join(" & ")}
                           </p>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0 mt-0.5 transition-colors" />
+                        <ArrowUpRight className="w-4 h-4 text-on-surface-variant group-hover:text-primary shrink-0 mt-0.5 transition-colors" />
                       </a>
                     ))}
                   </div>
 
-                  <div className="px-3 py-2.5 border-t border-border/70 bg-background/50 flex items-center justify-between">
+                  <div className="px-4 py-2.5 border-t border-outline-variant bg-surface-container-low flex items-center justify-between">
                     <Link
                       href="/products"
                       onClick={() => setProductsOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-primary transition-colors"
+                      className="inline-flex items-center gap-1.5 font-body text-xs font-medium text-primary hover:text-secondary transition-colors"
                     >
-                      <Layers className="w-3.5 h-3.5 text-primary" />
-                      View all products
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>View all products</span>
                     </Link>
-                    <span className="text-[11px] text-muted-foreground">
-                      Built by Ali Haider
+                    <span className="font-label text-[11px] text-on-surface-variant">
+                      Built by {personalInfo.name}
                     </span>
                   </div>
                 </div>
@@ -174,36 +180,30 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="font-body font-medium text-sm text-on-surface-variant hover:text-primary transition-colors duration-180 ease-out"
             >
               {item.label}
             </Link>
           ))}
+        </nav>
 
+        {/* Right Actions */}
+        <div className="flex items-center gap-2">
           <a
             href={whatsappUrl}
             target="_blank"
-            rel="noreferrer"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 transition-colors px-4 py-2 rounded-lg font-medium text-sm"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body font-medium text-sm transition-colors duration-180 ease-out hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Hire Me
+            Let&apos;s Talk
           </a>
-        </nav>
 
-        {/* Mobile Menu Toggle */}
-        <div className="lg:hidden flex items-center gap-2">
-          <Link
-            href="/products"
-            className="text-xs font-medium px-2.5 py-1.5 rounded-md border border-border bg-card text-foreground hover:border-primary/50 transition-colors"
-          >
-            Products
-          </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={mobileOpen ? "Close navigation menu" : "Toggle navigation menu"}
             aria-expanded={mobileOpen}
-            className="p-2 rounded-md border border-border/80 bg-card text-foreground hover:border-primary/50 transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low border border-outline text-on-surface transition-colors duration-180 hover:border-primary"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" />
@@ -214,80 +214,84 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-b border-border bg-card/98 backdrop-blur-xl shadow-2xl">
-          <div className="container mx-auto px-4 py-4 space-y-4">
+        <div className="lg:hidden border-t border-outline bg-surface-container px-6 py-6">
+          <div className="flex flex-col gap-4">
             {/* Mobile Products Accordion */}
-            <div className="rounded-xl border border-border bg-background/60 overflow-hidden">
+            <div className="rounded-lg border border-outline bg-surface overflow-hidden">
               <button
                 type="button"
                 onClick={() => setMobileProductsOpen((prev) => !prev)}
                 aria-expanded={mobileProductsOpen}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-foreground"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-on-surface"
               >
                 <span className="inline-flex items-center gap-2">
                   <span>Products</span>
-                  <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-primary/15 text-primary">
+                  <span className="font-label text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">
                     {liveProducts.length}
                   </span>
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-muted-foreground transition-transform ${
+                  className={`w-4 h-4 text-on-surface-variant transition-transform ${
                     mobileProductsOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {mobileProductsOpen && (
-                <div className="px-2 pb-2 space-y-1 border-t border-border/60 pt-2">
+                <div className="px-2 pb-2 pt-2 border-t border-outline-variant space-y-1">
                   {liveProducts.map((product) => (
                     <a
                       key={product.slug}
                       href={product.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-3 rounded-lg p-2 hover:bg-muted/70 transition-colors"
+                      className="flex items-center gap-3 rounded-lg p-2 hover:bg-surface-container transition-colors"
                     >
                       <img
                         src={product.logo}
                         alt={`${product.name} icon`}
                         width={32}
                         height={32}
-                        className="w-8 h-8 rounded-md border border-border bg-card object-contain p-0.5 shrink-0"
+                        className="w-8 h-8 rounded-md border border-outline bg-surface-container-low object-contain p-0.5 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium text-foreground truncate">
+                        <div className="font-headline text-sm font-semibold text-on-surface truncate">
                           {product.name}
                         </div>
-                        <div className="text-xs text-muted-foreground truncate">
+                        <div className="font-label text-[11px] text-on-surface-variant truncate">
                           {product.shortName} · {product.version}
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-primary shrink-0" />
                     </a>
                   ))}
                   <Link
                     href="/products"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-primary hover:bg-muted/50 transition-colors"
+                    className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-primary hover:bg-surface-container transition-colors"
                   >
-                    <span>View all software products</span>
+                    <span>View all products</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               )}
             </div>
 
-            <nav
-              className="grid grid-cols-2 gap-2"
-              aria-label="Mobile Navigation"
-            >
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
+              <Link
+                href="/#home"
+                onClick={() => setMobileOpen(false)}
+                className="font-body text-sm font-medium text-on-surface py-1.5"
+              >
+                Home
+              </Link>
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
+                  className="font-body text-sm font-medium text-on-surface-variant hover:text-primary py-1.5 transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -297,11 +301,11 @@ export default function Navbar() {
             <a
               href={whatsappUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="block w-full text-center bg-primary text-primary-foreground hover:bg-primary/90 transition-colors px-4 py-2.5 rounded-lg font-medium text-sm"
+              className="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary text-on-primary font-body font-medium text-sm hover:bg-secondary transition-colors"
             >
-              Hire Me on WhatsApp
+              Let&apos;s Talk
             </a>
           </div>
         </div>
