@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Layers, Menu, X } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 import { liveProducts } from "@/data/products";
+import { useLiveProductVersion } from "@/hooks/useLiveProductVersion";
 
 const NAV_LINKS = [
   { id: "projects", label: "Projects", href: "/#projects" },
@@ -21,6 +22,10 @@ export default function Navbar() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
+  const pptLiveVersion = useLiveProductVersion(
+    "ppt-remote-and-mouse",
+    liveProducts[0]?.version || "v2.1.1"
+  );
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -197,7 +202,9 @@ export default function Navbar() {
                               {product.name}
                             </span>
                             <span className="font-label text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 shrink-0">
-                              {product.version}
+                              {product.slug === "ppt-remote-and-mouse"
+                                ? pptLiveVersion
+                                : product.version}
                             </span>
                           </div>
                           <p className="font-body text-xs text-slate-400 mt-0.5 line-clamp-1">
@@ -325,7 +332,10 @@ export default function Navbar() {
                           {product.name}
                         </div>
                         <div className="font-label text-[11px] text-slate-400 truncate">
-                          {product.shortName} · {product.version}
+                          {product.shortName} ·{" "}
+                          {product.slug === "ppt-remote-and-mouse"
+                            ? pptLiveVersion
+                            : product.version}
                         </div>
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-teal-300 shrink-0" />

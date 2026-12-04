@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { liveProducts, type SoftwareProduct } from "@/data/products";
+import { useLiveProductVersion } from "@/hooks/useLiveProductVersion";
 import ScrollReveal from "./ScrollReveal";
 
 type SliderItem =
@@ -32,6 +33,10 @@ export default function ProductsShowcaseSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
+  const pptLiveVersion = useLiveProductVersion(
+    "ppt-remote-and-mouse",
+    liveProducts[0]?.version || "v2.1.1"
+  );
   const touchStartX = useRef<number | null>(null);
 
   const slideCount = slides.length;
@@ -243,7 +248,9 @@ export default function ProductsShowcaseSection() {
                             </h3>
                             <p className="font-label text-xs text-teal-300/90">
                               {activeSlide.product.shortName} ·{" "}
-                              {activeSlide.product.version}
+                              {activeSlide.product.slug === "ppt-remote-and-mouse"
+                                ? pptLiveVersion
+                                : activeSlide.product.version}
                             </p>
                           </div>
                         </div>
@@ -435,7 +442,11 @@ export default function ProductsShowcaseSection() {
                   : "Product Studio & Upcoming Releases";
               const subtitle =
                 slide.kind === "product"
-                  ? `${slide.product.platforms.join(" · ")} · ${slide.product.version}`
+                  ? `${slide.product.platforms.join(" · ")} · ${
+                      slide.product.slug === "ppt-remote-and-mouse"
+                        ? pptLiveVersion
+                        : slide.product.version
+                    }`
                   : "Web · Mobile · Desktop · Automation";
               const badge = slide.kind === "product" ? "Live" : "Roadmap";
 

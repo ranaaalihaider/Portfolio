@@ -52,7 +52,7 @@ export const softwareProducts: SoftwareProduct[] = [
     summary:
       "Control PowerPoint, PDFs, and your Windows desktop right from your Android phone over local Wi-Fi or Bluetooth. Includes a dual-layer laser pointer, live ink annotations, speaker notes, and two-way LAN file transfer — 100% offline with zero cloud accounts.",
     category: "Desktop & Mobile Utility",
-    version: "v2.1.0",
+    version: "v2.1.1",
     status: "live",
     platforms: ["Android", "Windows 10 / 11"],
     connectivity: ["Local Wi-Fi", "Bluetooth Classic", "100% Offline"],

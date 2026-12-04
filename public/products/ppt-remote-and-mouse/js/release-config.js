@@ -12,15 +12,15 @@ window.RELEASE_CONFIG = {
 
   // Fallback values (used only if offline or API unreachable):
   fallback: {
-    version: "v2.1.0",
-    androidVersion: "v2.1.0",
+    version: "v2.1.1",
+    androidVersion: "v2.1.1",
     windowsVersion: "v2.0.1",
     releaseDate: "Latest Release",
     releasePageUrl: "https://github.com/ranaaalihaider/PPT-Mouse-Controller-APK-and-Exe-Files-/releases",
     android: {
       filename: "PPT_Remote_and_Mouse.apk",
       size: "68.5 MB",
-      url: "https://github.com/ranaaalihaider/PPT-Mouse-Controller-APK-and-Exe-Files-/releases/download/v2.1.0/PPT_Remote_and_Mouse.apk"
+      url: "https://github.com/ranaaalihaider/PPT-Mouse-Controller-APK-and-Exe-Files-/releases/download/v2.1.1/PPT_Remote_and_Mouse.apk"
     },
     windowsInstaller: {
       filename: "PPT_Remote_and_Mouse_Setup_v2.0.exe",

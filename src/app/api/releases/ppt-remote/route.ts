@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export const revalidate = 300; // 5-minute edge cache
+export const dynamic = "force-dynamic";
 
 const OWNER = "ranaaalihaider";
 const REPO = "PPT-Mouse-Controller-APK-and-Exe-Files-";
@@ -76,7 +76,7 @@ async function resolveFromGitHubApi(): Promise<ResolvedRelease | null> {
 
   const res = await fetch(
     `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=8`,
-    { headers, next: { revalidate: 300 } }
+    { headers, cache: "no-store" }
   );
 
   if (!res.ok) return null;
@@ -153,7 +153,7 @@ async function fetchExpandedAssets(tag: string): Promise<ReleaseAsset[]> {
   )}`;
   const res = await fetch(url, {
     headers: { "User-Agent": "alihaider-portfolio-release-sync" },
-    next: { revalidate: 300 },
+    cache: "no-store",
   });
   if (!res.ok) return [];
   const html = await res.text();
@@ -180,7 +180,7 @@ async function fetchExpandedAssets(tag: string): Promise<ReleaseAsset[]> {
 async function resolveFromGitHubHtml(): Promise<ResolvedRelease | null> {
   const res = await fetch(`https://github.com/${OWNER}/${REPO}/releases`, {
     headers: { "User-Agent": "alihaider-portfolio-release-sync" },
-    next: { revalidate: 300 },
+    cache: "no-store",
   });
   if (!res.ok) return null;
   const html = await res.text();
@@ -275,7 +275,7 @@ export async function GET() {
   return NextResponse.json(resolved, {
     status: 200,
     headers: {
-      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      "Cache-Control": "public, s-maxage=30, stale-while-revalidate=30",
     },
   });
 }
