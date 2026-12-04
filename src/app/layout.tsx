@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl("/images/products/ppt-remote-and-mouse-hero.jpg"),
+        url: absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png"),
         width: 1200,
         height: 675,
         alt: "Ali Haider — Software Engineer & Product Studio featuring PPT Remote and Mouse",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     title: "Ali Haider — Software Engineer & Product Studio",
     description:
       "Full-stack software engineering portfolio and independent software products — including PPT Remote & Mouse.",
-    images: [absoluteUrl("/images/products/ppt-remote-and-mouse-hero.jpg")],
+    images: [absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png")],
   },
   category: "technology",
 };

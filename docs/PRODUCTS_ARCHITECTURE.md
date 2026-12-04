@@ -43,7 +43,7 @@ Portfolio/
 |---|---|---|
 | `/` | Main Portfolio + Products Hero Showcase Slider | `src/app/page.tsx` |
 | `/products` | Complete Software Products Catalog & Hub | `src/app/products/page.tsx` |
-| `/products/ppt-remote-and-mouse` | Full Dedicated Landing Page for **PPT Remote & Mouse** | `public/products/ppt-remote-and-mouse/index.html` via `next.config.ts` rewrite |
+| `/products/ppt-remote-and-mouse` | Full Dedicated Landing Page for **PPT Remote & Mouse** | `src/app/products/[slug]/route.ts` (statically prerendered from `public/products/<slug>/index.html`) |
 | `/sitemap.xml` | Dynamic XML Sitemap covering `/` + `/products` + all registered products | `src/app/sitemap.ts` |
 | `/robots.txt` | Crawler instructions pointing bots to `/sitemap.xml` | `src/app/robots.ts` |
 
@@ -117,14 +117,14 @@ Adding this entry **automatically** updates:
 4. `/sitemap.xml`
 5. Footer backlinks & JSON-LD `ItemList` / `SoftwareApplication` graph
 
-### Step 4 — Wire Static Rewrite & Sync Script
-1. Add `"my-new-product"` to `STATIC_PRODUCT_SLUGS` in `Landing Page/next.config.ts`.
-2. Add the folder mapping to `PRODUCT_SYNC_MAP` in `Landing Page/scripts/sync-products.mjs`.
-3. Run:
+### Step 4 — Sync Static Product Files
+1. Add the folder mapping to `PRODUCT_SYNC_MAP` in `Landing Page/scripts/sync-products.mjs`.
+2. Run:
    ```bash
    cd "Landing Page"
    npm run sync-products
    ```
+   `Landing Page/src/app/products/[slug]/route.ts` automatically prerenders `/products/<slug>` for every live product in `src/data/products.ts` — no `next.config.ts` rewrite needed!
 
 *(Alternatively, if the new product is built directly in Next.js/React, simply create `Landing Page/src/app/products/<slug>/page.tsx` and skip Step 4!)*
 

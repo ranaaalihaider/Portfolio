@@ -164,12 +164,12 @@ export default function ProductsShowcaseSection() {
                     href={slide.product.href}
                     tabIndex={activeIndex === idx ? 0 : -1}
                     aria-label={`Open ${slide.product.name} landing page`}
-                    className="group relative lg:col-span-7 block aspect-[16/10] lg:aspect-auto lg:min-h-[400px] bg-[#070b14] overflow-hidden border-b lg:border-b-0 lg:border-r border-border/70"
+                    className="group relative lg:col-span-7 block aspect-[16/10] lg:aspect-auto lg:min-h-[400px] bg-[#070c17] overflow-hidden border-b lg:border-b-0 lg:border-r border-border/70"
                   >
                     <img
                       src={slide.product.heroImage}
                       alt={slide.product.heroImageAlt}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="w-full h-full object-contain bg-[#070c17] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/80 via-transparent to-[#020617]/20 pointer-events-none" />
 

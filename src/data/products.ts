@@ -56,7 +56,7 @@ export const softwareProducts: SoftwareProduct[] = [
     status: "live",
     platforms: ["Android", "Windows 10 / 11"],
     connectivity: ["Local Wi-Fi", "Bluetooth Classic", "100% Offline"],
-    heroImage: "/images/products/ppt-remote-and-mouse-hero.jpg",
+    heroImage: "/images/products/ppt-remote-and-mouse-hero.png",
     heroImageAlt:
       "PPT Remote and Mouse — Android wireless presenter controlling a Windows PowerPoint slide with a teal laser pointer",
     logo: "/products/ppt-remote-and-mouse/assets/logo.png",

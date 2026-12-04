@@ -9,7 +9,7 @@ This blueprint documents every SEO mechanism implemented across the **Ali Haider
 - All canonical URLs, Open Graph URLs, `sitemap.xml`, `robots.txt`, and JSON-LD `@id` references resolve from a single helper: `Landing Page/src/lib/site.ts`.
 - Set your production domain via environment variable in Vercel / hosting settings:
   ```env
-  NEXT_PUBLIC_SITE_URL=https://alihaider.dev
+  NEXT_PUBLIC_SITE_URL=https://www.alihaider.site
   ```
   *(If deploying under a different domain, update `NEXT_PUBLIC_SITE_URL` and update the `<link rel="canonical">` / JSON-LD base URL in static product HTML files to match.)*
 

@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://alihaider.dev"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.alihaider.site"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Ali Haider — Software Engineer & Product Studio";

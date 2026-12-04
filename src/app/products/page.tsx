@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl("/images/products/ppt-remote-and-mouse-hero.jpg"),
+        url: absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png"),
         width: 1200,
         height: 675,
         alt: "Ali Haider Software Products — PPT Remote and Mouse",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Software Products | Ali Haider",
     description:
       "Explore practical desktop, mobile, and web software tools built by Ali Haider.",
-    images: [absoluteUrl("/images/products/ppt-remote-and-mouse-hero.jpg")],
+    images: [absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png")],
   },
 };
 
@@ -116,7 +116,7 @@ export default function ProductsPage() {
                   <img
                     src={product.heroImage}
                     alt={product.heroImageAlt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="w-full h-full object-contain bg-[#070c17] transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/75 via-transparent to-transparent pointer-events-none" />
                   <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0b1120]/85 backdrop-blur-md px-2.5 py-1.5">
