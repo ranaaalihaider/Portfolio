@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: liveProducts.map((p) => absoluteUrl(p.heroImage)),
     },
+    {
+      url: absoluteUrl("/products/ppt-remote-and-mouse/privacy"),
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = liveProducts.map((product) => ({
