@@ -68,7 +68,7 @@ export default function ProductsPage() {
 
       <Navbar />
 
-      <main className="relative flex-1 bg-[#050811] py-12 lg:py-16 overflow-hidden">
+      <main id="main-content" className="relative flex-1 bg-[#050811] py-12 lg:py-16 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 hero-ambient opacity-70"

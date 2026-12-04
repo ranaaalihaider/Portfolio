@@ -148,7 +148,11 @@ export default function ProjectsSection() {
                           >
                             <img
                               src={project.screenshots[0]}
-                              alt={project.title}
+                              alt={`${project.title} — ${project.type} screenshot`}
+                              loading="lazy"
+                              decoding="async"
+                              width={640}
+                              height={384}
                               className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                             />
                             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1222]/80 via-transparent to-transparent" />

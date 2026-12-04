@@ -1,0 +1,17 @@
+# Ali Haider — Software Engineer & Product Studio
+
+> Portfolio and multi-product software publishing site of Ali Haider, a Software Engineer and Full-Stack Developer (Pakistan). Features client projects, services, and independently published software products.
+
+## Main pages
+- [Portfolio Home](https://www.alihaider.site/): About, featured projects, services, experience, skills, and contact.
+- [Software Products](https://www.alihaider.site/products): Directory of all published software products.
+- [PPT Remote & Mouse](https://www.alihaider.site/products/ppt-remote-and-mouse): Android + Windows wireless PowerPoint presenter, trackpad and file-transfer companion (offline, free).
+
+## Machine-readable
+- [Sitemap](https://www.alihaider.site/sitemap.xml)
+- [Robots](https://www.alihaider.site/robots.txt)
+
+## Contact
+- Email: ranaaali470@gmail.com
+- GitHub: https://github.com/ranaaalihaider
+- LinkedIn: https://www.linkedin.com/in/rana-ali-haider

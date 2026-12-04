@@ -6,11 +6,13 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
 import VisitorTracker from "@/components/VisitorTracker";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 import {
   getPersonSchema,
   getProductsItemListSchema,
+  getSiteNavigationSchema,
   getWebsiteSchema,
 } from "@/lib/structured-data";
 
@@ -114,6 +116,7 @@ export default function RootLayout({
     getPersonSchema(),
     getWebsiteSchema(),
     getProductsItemListSchema(),
+    getSiteNavigationSchema(),
   ];
 
   return (
@@ -132,9 +135,16 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData),
           }}
         />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10001] focus:rounded-lg focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to main content
+        </a>
         <VisitorTracker />
         <ScrollProgress />
         <div className="w-full overflow-x-hidden min-h-screen">{children}</div>
+        <BackToTop />
       </body>
     </html>
   );

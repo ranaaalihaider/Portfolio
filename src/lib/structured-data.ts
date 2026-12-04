@@ -85,6 +85,31 @@ export function getSoftwareApplicationSchema(product: SoftwareProduct) {
   };
 }
 
+export function getSiteNavigationSchema() {
+  const items = [
+    { name: "Products", path: "/products" },
+    { name: "Featured Projects", path: "/#projects" },
+    { name: "About", path: "/#about" },
+    { name: "Services", path: "/#services" },
+    { name: "Experience", path: "/#experience" },
+    { name: "Technical Skills", path: "/#skills" },
+    { name: "Contact", path: "/#contact" },
+    ...liveProducts.map((p) => ({ name: p.name, path: p.href })),
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_URL}/#navigation`,
+    name: "Site navigation",
+    itemListElement: items.map((item, index) => ({
+      "@type": "SiteNavigationElement",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
 export function getProductsItemListSchema() {
   return {
     "@context": "https://schema.org",

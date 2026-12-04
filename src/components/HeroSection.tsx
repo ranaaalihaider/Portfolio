@@ -37,7 +37,7 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative py-14 lg:py-22 bg-[#050811] border-b border-white/[0.08] overflow-hidden"
+      className="relative pt-6 pb-12 lg:pt-8 lg:pb-16 bg-[#050811] border-b border-white/[0.08] overflow-hidden"
     >
       {/* Engineering Grid & Luminous Ambient Lighting */}
       <div
@@ -246,6 +246,10 @@ export default function HeroSection() {
                 <img
                   src="/Profile.png"
                   alt={`Portrait of ${personalInfo.name}, Software Engineer`}
+                  width={680}
+                  height={850}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full aspect-[4/5] object-cover"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
