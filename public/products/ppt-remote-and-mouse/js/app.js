@@ -242,8 +242,8 @@
   function applyReleaseToUI(rel, sourceLabel) {
     setTextAll('[data-version-badge]', rel.version);
     setTextAll('[data-version-text]', rel.version);
-    setTextAll('[data-android-version]', rel.version);
-    setTextAll('[data-windows-version]', rel.version);
+    setTextAll('[data-android-version]', rel.androidVersion || rel.version);
+    setTextAll('[data-windows-version]', rel.windowsVersion || rel.version);
     setTextAll('[data-release-date]', rel.releaseDate || rel.version);
     setTextAll('[data-release-date-label]', rel.releaseDate || 'Latest Release');
 
@@ -362,45 +362,74 @@
     );
   }
 
+  function applyServerPayload(data) {
+    if (!data || !data.version) return;
+    activeRelease.version = data.version;
+    activeRelease.androidVersion = data.androidVersion || data.version;
+    activeRelease.windowsVersion = data.windowsVersion || data.version;
+    activeRelease.releaseDate = data.releaseDate || data.version;
+    activeRelease.releasePageUrl = data.releasePageUrl || activeRelease.releasePageUrl;
+    if (Array.isArray(data.notes) && data.notes.length) {
+      activeRelease.notes = data.notes;
+    }
+    if (data.android && data.android.url) {
+      activeRelease.android = data.android;
+    }
+    if (data.windowsInstaller && data.windowsInstaller.url) {
+      activeRelease.windowsInstaller = data.windowsInstaller;
+    }
+    if (data.windowsPortable && data.windowsPortable.url) {
+      activeRelease.windowsPortable = data.windowsPortable;
+    }
+
+    applyReleaseToUI(
+      activeRelease,
+      'Live from GitHub Releases · Android ' +
+        activeRelease.androidVersion +
+        ' / Windows ' +
+        activeRelease.windowsVersion
+    );
+  }
+
   // Initial render with fallback data
   applyReleaseToUI(activeRelease, null);
 
-  // Fetch latest GitHub Release if configured
+  // Fetch latest releases via server-side API (no browser rate limit or stale cache)
+  var apiEndpoint = (config.apiEndpoint || '').trim();
   var owner = (config.githubOwner || '').trim();
   var repo = (config.githubRepo || '').trim();
-  if (owner && repo) {
-    var cacheKey = 'pptrm-gh-rel-' + owner + '/' + repo;
-    var cached = null;
-    try {
-      var raw = localStorage.getItem(cacheKey);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.ts && (Date.now() - parsed.ts) < 10 * 60 * 1000) {
-          cached = parsed.data;
-        }
-      }
-    } catch (e) {}
 
-    if (cached) {
-      applyGitHubPayload(cached);
-    } else {
-      fetch('https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/releases/latest', {
-        headers: { 'Accept': 'application/vnd.github+json' }
+  function fetchDirectFromGitHub() {
+    if (!owner || !repo) return;
+    fetch('https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/releases/latest', {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          try {
-            localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data }));
-          } catch (e) {}
-          applyGitHubPayload(data);
-        })
-        .catch(function () {
-          // Silently retain fallback metadata
-        });
-    }
+      .then(function (data) {
+        applyGitHubPayload(data);
+      })
+      .catch(function () {
+        // Silently retain fallback metadata
+      });
+  }
+
+  if (apiEndpoint && window.location.protocol !== 'file:') {
+    fetch(apiEndpoint, { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        applyServerPayload(data);
+      })
+      .catch(function () {
+        fetchDirectFromGitHub();
+      });
+  } else {
+    fetchDirectFromGitHub();
   }
 
   /* ========================================================================
