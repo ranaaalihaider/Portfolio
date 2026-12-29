@@ -122,6 +122,100 @@ export const projects = [
     link: "https://www.muhammaddentalcare.com/"
   },
   {
+    id: "civiceyeai",
+    title: "CivicEye AI",
+    type: "AI-Assisted Civic Issue Reporting",
+    description: "A Flutter application that lets citizens report infrastructure issues using photo evidence and GPS checks, track submissions, and receive updates from administrators. AI-assisted image verification and report messaging support review without replacing human decisions.",
+    features: [
+      "Camera-based evidence and location checks",
+      "Issue categories and reporting",
+      "Report status and audit history",
+      "Citizen and administrator dashboards",
+      "Map of permitted public reports",
+      "AI-assisted verification and report chat"
+    ],
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "FastAPI",
+      "Groq AI",
+      "Cloudinary",
+      "OpenStreetMap"
+    ],
+    screenshots: [
+      "/projects/civiceyeai/citizen-dashboard.jpg",
+      "/projects/civiceyeai/sign-in.jpg",
+      "/projects/civiceyeai/report-list.jpg",
+      "/projects/civiceyeai/admin-review-queue.jpg"
+    ],
+    github: "",
+    link: ""
+  },
+  {
+    id: "halfway",
+    title: "Halfway",
+    type: "Fair Meetup & Venue Planning",
+    description: "A Flutter application that helps groups find a fair place to meet based on each participant’s starting location, route estimates, and preferences. The guest-first planner compares travel burden and suggests meeting locations without claiming perfectly equal journeys.",
+    features: [
+      "Multi-participant meetup planning",
+      "Manual and map-based location selection",
+      "Fair travel-time optimization",
+      "Venue and transport preferences",
+      "Route and distance estimates",
+      "Optional account and saved meetups"
+    ],
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "OpenStreetMap",
+      "OSRM",
+      "Photon"
+    ],
+    screenshots: [
+      "/projects/halfway/halfway-planner.jpg",
+      "/projects/halfway/halfway-preferences.jpg",
+      "/projects/halfway/halfway-map.jpg",
+      "/projects/halfway/halfway-saved.jpg"
+    ],
+    github: "",
+    link: ""
+  },
+  {
+    id: "propbook",
+    title: "PropBook",
+    type: "Offline-First Real Estate & Rental Management",
+    description: "A Flutter application for property dealers to manage property surveys, rental and sale agreements, rent schedules and payments, and daily tasks. Offline-first local storage and account-scoped cloud synchronization support work on the go, with AI-assisted voice form entry.",
+    features: [
+      "Property surveys and map pinning",
+      "Rental and sale agreements",
+      "Rent installments and payment tracking",
+      "Reminders and task notebook",
+      "Offline-first Drift SQLite storage",
+      "Supabase authentication and data synchronization",
+      "AI-assisted voice form entry"
+    ],
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "Drift",
+      "SQLite",
+      "Riverpod",
+      "AI"
+    ],
+    screenshots: [
+      "/projects/propbook/propbook-dashboard.png",
+      "/projects/propbook/propbook-list.png",
+      "/projects/propbook/propbook-agreement.png",
+      "/projects/propbook/propbook-property.png",
+      "/projects/propbook/propbook-survey.png"
+    ],
+    github: "",
+    link: ""
+  },
+  {
     id: "measura",
     title: "Measura",
     type: "Computer Vision & Virtual Try-On",
