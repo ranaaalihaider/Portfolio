@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Instrument_Sans,
-  Spline_Sans_Mono,
-  Wix_Madefor_Display,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
@@ -16,23 +12,17 @@ import {
   getWebsiteSchema,
 } from "@/lib/structured-data";
 
-const wixDisplay = Wix_Madefor_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const wixDisplay = localFont({ src: "../../node_modules/@fontsource-variable/wix-madefor-display/files/wix-madefor-display-latin-wght-normal.woff2", weight: "400 800",
   variable: "--font-wix-display",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const instrumentSans = localFont({ src: "../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2", weight: "400 700",
   variable: "--font-instrument-sans",
   display: "swap",
 });
 
-const splineSansMono = Spline_Sans_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const splineSansMono = localFont({ src: "../../node_modules/@fontsource-variable/spline-sans-mono/files/spline-sans-mono-latin-wght-normal.woff2", weight: "300 700",
   variable: "--font-spline-mono",
   display: "swap",
 });
@@ -46,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ali Haider — Software Engineer & Product Studio",
+    default: "Ali Haider - Software Engineer & Product Studio",
     template: "%s | Ali Haider",
   },
   description:
-    "Portfolio and software product studio of Ali Haider — Software Engineer building full-stack web apps, business systems, and practical utilities including PPT Remote & Mouse.",
+    "Portfolio and software product studio of Ali Haider - Software Engineer building full-stack web apps, business systems, and practical utilities including PPT Remote & Mouse.",
   keywords: [
     "Ali Haider",
     "Rana Ali Haider",
@@ -81,9 +71,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Ali Haider — Software Engineer & Product Studio",
+    title: "Ali Haider - Software Engineer & Product Studio",
     description:
-      "Full-stack software engineering portfolio and independent software products — featuring PPT Remote & Mouse for Android and Windows.",
+      "Full-stack software engineering portfolio and independent software products - featuring PPT Remote & Mouse for Android and Windows.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
@@ -93,15 +83,15 @@ export const metadata: Metadata = {
         url: absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png"),
         width: 1200,
         height: 750,
-        alt: "Ali Haider — Software Engineer & Product Studio featuring PPT Remote and Mouse",
+        alt: "Ali Haider - Software Engineer & Product Studio featuring PPT Remote and Mouse",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ali Haider — Software Engineer & Product Studio",
+    title: "Ali Haider - Software Engineer & Product Studio",
     description:
-      "Full-stack software engineering portfolio and independent software products — including PPT Remote & Mouse.",
+      "Full-stack software engineering portfolio and independent software products - including PPT Remote & Mouse.",
     images: [absoluteUrl("/images/products/ppt-remote-and-mouse-hero.png")],
   },
   category: "technology",
