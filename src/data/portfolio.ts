@@ -67,20 +67,141 @@ export const projects = [
   {
     id: "gituni",
     title: "GitUni",
-    type: "AI-Powered Developer Evaluation Platform",
-    description: "GitUni is an intelligent platform designed to analyze developers and software repositories using GitHub data, software analysis techniques, and Artificial Intelligence. Features include GitHub integration, repository analysis, static code analysis, dependency graph generation, Graph Neural Networks, developer skill analysis, developer ranking, AI-powered recommendations, university analytics, and interactive dashboards.",
+    type: "Software Repository Intelligence Platform",
+    description: "A live platform that turns GitHub repositories into understandable software architecture, code metrics, dependency graphs and quality assessments. Helps developers explore codebases and understand their structure through static analysis, interactive diagrams and AI-assisted explanations.",
     features: [
-      "GitHub integration", "Repository analysis", "Static code analysis",
-      "Graph Neural Networks", "Developer skill analysis", "Developer ranking",
-      "AI-powered recommendations", "University analytics", "Interactive dashboards"
+      "GitHub repository integration",
+      "AST-based static code analysis",
+      "Interactive architecture and dependency diagrams",
+      "Cycle detection and code quality metrics",
+      "Repository quality scorecards",
+      "AI-assisted explanations"
     ],
-    technologies: ["Python", "Graph Neural Networks", "AI/ML", "GitHub API"],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "AI"
+    ],
     screenshots: [
+      "/projects/Gituni/gituni-home.jpg",
+      "/projects/Gituni/gituni-capabilities.jpg",
+      "/projects/Gituni/gituni-dependencies.jpg",
       "/projects/Gituni/developer-profile.png",
       "/projects/Gituni/developer-ranking-&-leaderboard.png",
       "/projects/Gituni/repository-management.png"
     ],
-    github: "https://github.com/ranaaalihaider/",
+    github: "https://github.com/ranaaalihaider/GitUni",
+    link: "https://www.gituni.online/"
+  },
+  {
+    id: "muhammad-dental-care",
+    title: "Muhammad Dental Care",
+    type: "Healthcare Website & Appointment Platform",
+    description: "A live dental clinic website with treatment and service information, responsive public pages, and an online appointment booking and tracking workflow. Built with a scheduling system and clinic management tools.",
+    features: [
+      "Responsive clinic website",
+      "Dental treatment and service pages",
+      "Online appointment booking",
+      "Appointment scheduling and tracking",
+      "Clinic settings and administration"
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Firebase",
+      "Vite"
+    ],
+    screenshots: [
+      "/projects/muhammad-dental-care/dental-home.jpg",
+      "/projects/muhammad-dental-care/dental-services.jpg",
+      "/projects/muhammad-dental-care/dental-booking.jpg"
+    ],
+    github: "",
+    link: "https://www.muhammaddentalcare.com/"
+  },
+  {
+    id: "measura",
+    title: "Measura",
+    type: "Computer Vision & Virtual Try-On",
+    description: "A browser-based prototype for webcam-assisted clothing measurements and virtual garment try-on. Uses computer vision to estimate body proportions and overlay garments, with guided scan and try-on interfaces. Measurements are estimates rather than professional fittings.",
+    features: [
+      "Webcam-assisted body scan",
+      "Clothing measurement estimation",
+      "Virtual garment overlay",
+      "Guided scan experience",
+      "Browser-based tracking"
+    ],
+    technologies: [
+      "MediaPipe",
+      "Computer Vision",
+      "AI",
+      "JavaScript"
+    ],
+    screenshots: [
+      "/projects/measura/measura-scan.jpg",
+      "/projects/measura/measura-tryon.jpg"
+    ],
+    github: "",
+    link: ""
+  },
+  {
+    id: "rehman-agro-invoice-generator",
+    title: "Rehman Agro Invoice Generator",
+    type: "Business Invoicing & Document Automation",
+    description: "A web application for creating invoices, quotations and sales tax invoices. Streamlines document preparation, PDF downloads and management of previously saved documents using cloud synchronization.",
+    features: [
+      "Invoice and quotation generation",
+      "Sales tax invoices",
+      "PDF export",
+      "Document search and editing",
+      "Document duplication",
+      "Cloud synchronization"
+    ],
+    technologies: [
+      "React",
+      "Vite",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    screenshots: [
+      "/projects/rehman-agro-invoice-generator/invoice-editor.jpg",
+      "/projects/rehman-agro-invoice-generator/invoice-demo.jpg"
+    ],
+    github: "https://github.com/ranaaalihaider/Rehman-Agro-Invoice-Generator",
+    link: "https://ranaaalihaider.github.io/Rehman-Agro-Invoice-Generator/"
+  },
+  {
+    id: "grove",
+    title: "Grove Habit Tracker",
+    type: "Microservices & DevOps Engineering",
+    description: "A shared habit-tracking application designed as three independent microservices. Demonstrates containerized builds, CI/CD, browser testing, Kubernetes deployment, persistence and monitoring through a practical DevOps lab.",
+    features: [
+      "Weekly habit dashboard",
+      "Redis-backed check-in persistence",
+      "Independent web, journal and habits services",
+      "Jenkins CI/CD pipeline",
+      "Docker and Kubernetes",
+      "Selenium browser testing",
+      "Prometheus and Grafana monitoring"
+    ],
+    technologies: [
+      "Python",
+      "Docker",
+      "Kubernetes",
+      "Jenkins",
+      "Redis",
+      "Selenium",
+      "Prometheus",
+      "Grafana"
+    ],
+    screenshots: [
+      "/projects/grove/grove-week.png",
+      "/projects/grove/grove-complete.png",
+      "/projects/grove/grove-mobile.png"
+    ],
+    github: "https://github.com/ranaaalihaider/grove-habit-tracker",
     link: ""
   },
   {
@@ -89,11 +210,21 @@ export const projects = [
     type: "Point of Sale & Inventory Management System",
     description: "A business-oriented software solution developed to manage daily sales, purchases, inventory, returns, costing, and related business operations. Implements Weighted Average Cost calculations, business logic, reports, and full database management.",
     features: [
-      "Inventory management", "Sales management", "Purchase management",
-      "Sale returns", "Stock management", "Weighted Average Cost",
-      "Business logic", "Database management", "Reports"
+      "Inventory management",
+      "Sales management",
+      "Purchase management",
+      "Sale returns",
+      "Stock management",
+      "Weighted Average Cost",
+      "Business logic",
+      "Database management",
+      "Reports"
     ],
-    technologies: ["Laravel", "PHP", "MySQL"],
+    technologies: [
+      "Laravel",
+      "PHP",
+      "MySQL"
+    ],
     screenshots: [
       "/projects/Pos/1.png",
       "/projects/Pos/2.png",
@@ -111,7 +242,7 @@ export const projects = [
       "/projects/Pos/Mobile View/4.png",
       "/projects/Pos/Mobile View/5.png",
       "/projects/Pos/Mobile View/6.png",
-      "/projects/Pos/Mobile View/7.png",
+      "/projects/Pos/Mobile View/7.png"
     ],
     github: "https://github.com/ranaaalihaider/",
     link: ""
@@ -122,10 +253,18 @@ export const projects = [
     type: "University Student Portal",
     description: "A Java-based university portal application developed for COMSATS University Islamabad. Features student dashboards, course management, quiz tracking, profile views, and role-based screens for students, teachers, and admins.",
     features: [
-      "Student dashboard", "Course management", "Quiz tracking",
-      "Role-based screens", "Teacher portal", "Admin panel"
+      "Student dashboard",
+      "Course management",
+      "Quiz tracking",
+      "Role-based screens",
+      "Teacher portal",
+      "Admin panel"
     ],
-    technologies: ["Java", "NetBeans", "MySQL"],
+    technologies: [
+      "Java",
+      "NetBeans",
+      "MySQL"
+    ],
     screenshots: [
       "/projects/CUI Portal/sCREENSHOTS/1.png",
       "/projects/CUI Portal/sCREENSHOTS/2.png",
@@ -137,7 +276,7 @@ export const projects = [
       "/projects/CUI Portal/sCREENSHOTS/8.png",
       "/projects/CUI Portal/sCREENSHOTS/9.png",
       "/projects/CUI Portal/sCREENSHOTS/10.png",
-      "/projects/CUI Portal/sCREENSHOTS/11.png",
+      "/projects/CUI Portal/sCREENSHOTS/11.png"
     ],
     github: "https://github.com/ranaaalihaider/",
     link: ""
@@ -148,11 +287,22 @@ export const projects = [
     type: "Transport & Fleet Management System",
     description: "A comprehensive transport management system built with Laravel and PHP. Manages drivers, vehicles, trips, bookings, passengers, routes, expenses, incomes, and generates vouchers and PDF reports for complete business operations.",
     features: [
-      "Driver management", "Vehicle tracking", "Trip management",
-      "Booking system", "Route planning", "Expense tracking",
-      "Income management", "PDF vouchers", "Business reports"
+      "Driver management",
+      "Vehicle tracking",
+      "Trip management",
+      "Booking system",
+      "Route planning",
+      "Expense tracking",
+      "Income management",
+      "PDF vouchers",
+      "Business reports"
     ],
-    technologies: ["Laravel", "PHP", "MySQL", "Bootstrap"],
+    technologies: [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Bootstrap"
+    ],
     screenshots: [
       "/projects/Maroof Al Baraka/1.png",
       "/projects/Maroof Al Baraka/2.png",
@@ -162,7 +312,7 @@ export const projects = [
       "/projects/Maroof Al Baraka/6.png",
       "/projects/Maroof Al Baraka/7.png",
       "/projects/Maroof Al Baraka/8.png",
-      "/projects/Maroof Al Baraka/9.png",
+      "/projects/Maroof Al Baraka/9.png"
     ],
     github: "https://github.com/ranaaalihaider/",
     link: "https://maroofalbaraka.com/"
@@ -173,8 +323,12 @@ export const projects = [
     type: "Custom Business Software",
     description: "A custom software solution developed for a client involving business requirements, custom features, APIs, and dashboards. Built to handle specific business workflows with a clean and functional interface.",
     features: [
-      "Custom business logic", "REST APIs", "Dashboard",
-      "Database management", "Reports", "Role-based access"
+      "Custom business logic",
+      "REST APIs",
+      "Dashboard",
+      "Database management",
+      "Reports",
+      "Role-based access"
     ],
     technologies: [],
     screenshots: [
@@ -186,7 +340,7 @@ export const projects = [
       "/projects/Navtarang/6.png",
       "/projects/Navtarang/7.png",
       "/projects/Navtarang/8.png",
-      "/projects/Navtarang/9.png",
+      "/projects/Navtarang/9.png"
     ],
     github: "https://github.com/ranaaalihaider/",
     link: "https://www.navtarang.com.au/"
@@ -197,8 +351,12 @@ export const projects = [
     type: "Real Estate Management Platform",
     description: "A real estate software solution for managing property listings, clients, agents, and business operations. Developed to streamline property management with a professional interface for agents and administrators.",
     features: [
-      "Property listings", "Client management", "Agent management",
-      "Property search", "Admin dashboard", "Reports"
+      "Property listings",
+      "Client management",
+      "Agent management",
+      "Property search",
+      "Admin dashboard",
+      "Reports"
     ],
     technologies: [],
     screenshots: [
@@ -206,7 +364,7 @@ export const projects = [
       "/projects/Property Circle/2.png",
       "/projects/Property Circle/3.png",
       "/projects/Property Circle/4.png",
-      "/projects/Property Circle/5.png",
+      "/projects/Property Circle/5.png"
     ],
     github: "https://github.com/ranaaalihaider/",
     link: "https://propertycirclepk.com/"
