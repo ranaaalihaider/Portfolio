@@ -1,23 +1,26 @@
 "use client";
 
 import { useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore } from "react";
-import { ArrowRight, Check, Clapperboard, Images, LayoutGrid, Zap } from "lucide-react";
+import { ArrowRight, Check, Clapperboard, Images, LayoutGrid, Box } from "lucide-react";
+import dynamic from "next/dynamic";
 import CinematicPortfolio from "./CinematicPortfolio";
 import ExhibitionPortfolio from "./ExhibitionPortfolio";
-import KineticPortfolio from "./KineticPortfolio";
+
 import styles from "./PortfolioModes.module.css";
 
-type Mode="cinematic"|"exhibition"|"kinetic";
+const ForgePortfolio=dynamic(()=>import("./ForgePortfolio"),{ssr:false,loading:()=> <main className={styles.boot} aria-busy="true" aria-label="Loading Forge 3D"><div className={styles.bootMark}><span>AH<i>.</i></span><small>FORGE / THREE DIMENSIONS</small><div className={styles.bootLine}/><p>Assembling the experience</p></div></main>});
+type Mode="cinematic"|"exhibition"|"forge";
 const KEY="alihaider-portfolio-ui-v2";
-const INTRO_KEY="alihaider-portfolio-picker-v3";
+const INTRO_KEY="alihaider-portfolio-picker-v4";
 const EVENT="alihaider-ui-change";
 const OPTIONS=[
  {id:"cinematic" as const,label:"Cinematic",icon:Clapperboard,subtitle:"A cinematic scroll story",brief:"Portrait, depth & visual storytelling",number:"01"},
  {id:"exhibition" as const,label:"Exhibition",icon:Images,subtitle:"A 3D project gallery",brief:"Seven rooms & interactive exhibits",number:"02"},
- {id:"kinetic" as const,label:"Kinetic",icon:Zap,subtitle:"A motion graphics reel",brief:"Bold type & interactive project motion",number:"03"},
+ {id:"forge" as const,label:"Forge",icon:Box,subtitle:"A spatial 3D experience",brief:"Scroll through a transforming software core",number:"03"},
 ];
 function parseMode(value:string|null):Mode|null{
- if(value==="cinematic"||value==="exhibition"||value==="kinetic")return value;
+ if(value==="cinematic"||value==="exhibition"||value==="forge")return value;
+ if(value==="kinetic")return "forge";
  return value==="universe"?"exhibition":null;
 }
 function readMode():Mode{
@@ -29,10 +32,10 @@ function subscribe(onChange:()=>void){
  window.addEventListener(EVENT,onChange);window.addEventListener("storage",onChange);window.addEventListener("popstate",onChange);
  return()=>{window.removeEventListener(EVENT,onChange);window.removeEventListener("storage",onChange);window.removeEventListener("popstate",onChange)}
 }
-function ModeChooser({selected,onPreview,onDone}:{selected:Mode;onPreview:(m:Mode)=>void;onDone:()=>void}){
+function ModeChooser({selected,onPreview,onDone,onDismiss}:{selected:Mode;onPreview:(m:Mode)=>void;onDone:()=>void;onDismiss:()=>void}){
  const ref=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const d=ref.current;d?.showModal();return()=>{d?.close()}},[]);
- return <dialog ref={ref} className={styles.chooser} aria-labelledby="mode-picker-title" onCancel={e=>{e.preventDefault();onDone()}} onKeyDown={e=>e.stopPropagation()}>
+ return <dialog ref={ref} className={styles.chooser} aria-labelledby="mode-picker-title" onCancel={e=>{e.preventDefault();onDismiss()}} onKeyDown={e=>e.stopPropagation()}>
   <div className={styles.chooserPanel}>
    <div className={styles.chooserEyebrow}><span><i/> ALI HAIDER / PORTFOLIO</span><span>01—03 / LIVE PREVIEW</span></div>
    <h2 id="mode-picker-title">Choose your<br/>experience<span>.</span></h2>
@@ -82,7 +85,7 @@ export default function PortfolioModes(){
   {OPTIONS.map(({id,label,icon:Icon,subtitle})=><button key={id} data-ui-mode={id} type="button" aria-pressed={effectiveMode===id} onClick={()=>{if(effectiveMode!==id)commit(id)}} title={subtitle}><Icon size={16}/><span>{label}</span></button>)}
  </div>;
  return <>
- {effectiveMode==="exhibition"?<ExhibitionPortfolio switcher={switcher}/>:effectiveMode==="kinetic"?<KineticPortfolio switcher={switcher}/>:<CinematicPortfolio switcher={switcher}/>}
- {chooserOpen&&<ModeChooser selected={effectiveMode} onPreview={previewMode} onDone={()=>commit(effectiveMode)}/>}
+ {effectiveMode==="exhibition"?<ExhibitionPortfolio switcher={switcher}/>:effectiveMode==="forge"?<ForgePortfolio switcher={switcher}/>:<CinematicPortfolio switcher={switcher}/>}
+ {chooserOpen&&<ModeChooser selected={effectiveMode} onPreview={previewMode} onDone={()=>commit(effectiveMode)} onDismiss={()=>{switched.current=true;setPreview(null);setChooserOpen(false)}}/>}
  </>
 }
