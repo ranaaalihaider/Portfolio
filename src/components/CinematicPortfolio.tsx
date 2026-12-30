@@ -39,7 +39,6 @@ import {
 import { liveProducts } from "@/data/products";
 import { useLiveProductVersion } from "@/hooks/useLiveProductVersion";
 import css from "./CinematicPortfolio.module.css";
-import CinematicPortraitFollow from "./CinematicPortraitFollow";
 type Project = (typeof projects)[number];
 const fmt = (n: number) => String(n).padStart(2, "0");
 const nav = [
@@ -304,7 +303,16 @@ function ScrollStory() {
           className={css.portraitWrap}
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY, visibility: heroVisibility }}
         >
-          <CinematicPortraitFollow x={mx} y={my} reduced={reduced} />
+          <img
+            src="/images/portfolio-motion/ali-cinematic-hd.webp"
+            alt="Cinematic studio portrait of Ali Haider"
+            width={1105}
+            height={1423}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className={css.portrait}
+          />
         </motion.div>
         <motion.div
           className={css.nameLayer}
