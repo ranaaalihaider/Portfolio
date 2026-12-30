@@ -23,33 +23,33 @@ function createTexture(draw:(c:CanvasRenderingContext2D,w:number,h:number)=>void
 }
 function drawLid(c:CanvasRenderingContext2D,w:number,h:number) {
  // Physical silk-screen / engraved label on solid metal cap.
- c.fillStyle="#292525";c.fillRect(0,0,w,h);
- const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#5c5046");g.addColorStop(.37,"#211e20");g.addColorStop(.65,"#463c37");g.addColorStop(1,"#161518");c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle="#222c3a";c.fillRect(0,0,w,h);
+ const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#596c89");g.addColorStop(.37,"#1b2432");g.addColorStop(.65,"#3c4d66");g.addColorStop(1,"#151b27");c.fillStyle=g;c.fillRect(0,0,w,h);
  for(let i=0;i<h;i+=5){c.fillStyle=i%15===0?"#ffffff0b":"#0000000c";c.fillRect(0,i,w,1)}
- c.strokeStyle="#e1b77c";c.lineWidth=5;c.strokeRect(36,36,w-72,h-72);c.strokeStyle="#b28e5b5a";c.lineWidth=2;c.strokeRect(54,54,w-108,h-108);
- c.fillStyle="#e8c48f";c.fillRect(76,76,18,18);c.fillRect(w-94,h-94,18,18);
+ c.strokeStyle="#a8cfff";c.lineWidth=5;c.strokeRect(36,36,w-72,h-72);c.strokeStyle="#809ec95a";c.lineWidth=2;c.strokeRect(54,54,w-108,h-108);
+ c.fillStyle="#b5d5ff";c.fillRect(76,76,18,18);c.fillRect(w-94,h-94,18,18);
  c.font="600 33px monospace";c.letterSpacing="5px";c.fillText("SYSTEM / 001",105,112);
- c.font="bold 350px sans-serif";c.letterSpacing="-23px";c.textAlign="center";c.fillStyle="#f7dbac";c.fillText("AH",w*.49,h*.59);
- c.textAlign="center";c.font="500 37px monospace";c.letterSpacing="7px";c.fillStyle="#e7bb7c";c.fillText("S O F T W A R E   F O R G E",w/2,h*.73);
- c.font="24px monospace";c.letterSpacing="2px";c.fillStyle="#ddd0b9";c.fillText("DESIGN  //  BUILD  //  SHIP",w/2,h*.81);
+ c.font="bold 350px sans-serif";c.letterSpacing="-23px";c.textAlign="center";c.fillStyle="#e9f3ff";c.fillText("AH",w*.49,h*.59);
+ c.textAlign="center";c.font="500 37px monospace";c.letterSpacing="7px";c.fillStyle="#a8cbf9";c.fillText("S O F T W A R E   F O R G E",w/2,h*.73);
+ c.font="24px monospace";c.letterSpacing="2px";c.fillStyle="#d4e0f1";c.fillText("DESIGN  //  BUILD  //  SHIP",w/2,h*.81);
  c.font="21px monospace";c.textAlign="left";c.fillText("ISLAMABAD / PK",78,h-80);
 }
 function boardTexture(c:CanvasRenderingContext2D,w:number,h:number) {
- c.fillStyle="#101c1c";c.fillRect(0,0,w,h);
- c.strokeStyle="#29483d";c.lineWidth=1;for(let j=0;j<w;j+=32){c.beginPath();c.moveTo(j,0);c.lineTo(j,h);c.stroke();c.beginPath();c.moveTo(0,j);c.lineTo(w,j);c.stroke()}
+ c.fillStyle="#111c2b";c.fillRect(0,0,w,h);
+ c.strokeStyle="#2c4667";c.lineWidth=1;for(let j=0;j<w;j+=32){c.beginPath();c.moveTo(j,0);c.lineTo(j,h);c.stroke();c.beginPath();c.moveTo(0,j);c.lineTo(w,j);c.stroke()}
  for(let k=0;k<4;k++){c.save();c.translate(w/2,h/2);c.rotate(k*Math.PI/2);c.translate(-w/2,-h/2);
-  for(let i=0;i<12;i++){const x=80+i*28,y=65+(i%3)*18;c.strokeStyle=i%4===0?"#eaba68":"#ae804a";c.lineWidth=i%3===0?5:2.5;c.beginPath();c.moveTo(x,y);c.lineTo(x,200+i*15);c.lineTo(380+i*8,410+i*6);c.stroke();c.fillStyle="#eabc77";c.fillRect(x-5,y-5,10,10)}
+  for(let i=0;i<12;i++){const x=80+i*28,y=65+(i%3)*18;c.strokeStyle=i%4===0?"#90bfff":"#608cc6";c.lineWidth=i%3===0?5:2.5;c.beginPath();c.moveTo(x,y);c.lineTo(x,200+i*15);c.lineTo(380+i*8,410+i*6);c.stroke();c.fillStyle="#9dc7ff";c.fillRect(x-5,y-5,10,10)}
   c.restore();
  }
- c.fillStyle="#172121";c.fillRect(360,360,304,304);c.strokeStyle="#e2b97d";c.lineWidth=5;c.strokeRect(365,365,294,294);
- for(let y=0;y<7;y++)for(let x=0;x<7;x++){c.fillStyle=(x+y)%3?"#be8550":"#ffe1a4";c.fillRect(393+x*34,393+y*34,26,25)}
- c.fillStyle="#f9e8be";c.font="24px monospace";c.fillText("AH / ARCHITECTURE",70,h-50);
+ c.fillStyle="#182437";c.fillRect(360,360,304,304);c.strokeStyle="#9dc8ff";c.lineWidth=5;c.strokeRect(365,365,294,294);
+ for(let y=0;y<7;y++)for(let x=0;x<7;x++){c.fillStyle=(x+y)%3?"#75a3df":"#dceaff";c.fillRect(393+x*34,393+y*34,26,25)}
+ c.fillStyle="#e5f2ff";c.font="24px monospace";c.fillText("AH / ARCHITECTURE",70,h-50);
 }
 function fallback({active}:{active:number}) {
  const p=projects[Math.max(0,Math.min(projects.length-1,active))];
  return active<0?<div style={{position:"absolute",inset:"12% 12%",display:"grid",placeItems:"center",perspective:900}}>
-   {[0,1,2,3].map((i)=><div key={i} style={{position:"absolute",width:"min(48vw, 40vh)",aspectRatio:"1",borderRadius:"14px",background:i===3?"linear-gradient(140deg,#1c1b1d,#6a5540,#171719)":"linear-gradient(140deg,#bc955d,#2a211a)",border:"1px solid #dabe8c",boxShadow:"0 22px 35px #0008",transform:`rotateX(20deg) rotateY(-27deg) translateZ(${i*12}px)`,display:"grid",placeItems:"center",color:"#e4c394",fontSize:"clamp(32px,12vw,130px)",fontWeight:"bold"}}>{i===3?"AH":""}</div>)}
- </div>:<div style={{position:"absolute",inset:"12% 8%",display:"grid",placeItems:"center",perspective:950}}><div style={{width:"95%",display:"flex",justifyContent:"center",gap:8,alignItems:"center",transform:"rotateY(-7deg) rotateX(5deg)",filter:"drop-shadow(0 26px 28px #0009)"}}>{previews(p.id).map(src=><img key={src} src={src} alt="" style={{maxWidth:previews(p.id).length>1?"31%":"100%",maxHeight:"55vh",objectFit:"contain",border:"5px solid #2b211d",borderRadius:9}} />)}</div></div>
+   {[0,1,2,3].map((i)=><div key={i} style={{position:"absolute",width:"min(48vw, 40vh)",aspectRatio:"1",borderRadius:"14px",background:i===3?"linear-gradient(140deg,#172333,#4b668e,#151b25)":"linear-gradient(140deg,#7b9dcb,#1c2d44)",border:"1px solid #a6c9f9",boxShadow:"0 22px 35px #0008",transform:`rotateX(20deg) rotateY(-27deg) translateZ(${i*12}px)`,display:"grid",placeItems:"center",color:"#bfd9fc",fontSize:"clamp(32px,12vw,130px)",fontWeight:"bold"}}>{i===3?"AH":""}</div>)}
+ </div>:<div style={{position:"absolute",inset:"12% 8%",display:"grid",placeItems:"center",perspective:950}}><div style={{width:"95%",display:"flex",justifyContent:"center",gap:8,alignItems:"center",transform:"rotateY(-7deg) rotateX(5deg)",filter:"drop-shadow(0 26px 28px #0009)"}}>{previews(p.id).map(src=><img key={src} src={src} alt="" style={{maxWidth:previews(p.id).length>1?"31%":"100%",maxHeight:"55vh",objectFit:"contain",border:"5px solid #1d293b",borderRadius:9}} />)}</div></div>
 }
 export default function ForgeScene({progress, stageRef, reduced, active}:Props){
  const host=useRef<HTMLDivElement>(null);
@@ -64,15 +64,15 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
   const world=new THREE.Scene();
   const cam=new THREE.PerspectiveCamera(42,1,.05,100);
   const env=new RoomEnvironment();const pmrem=new THREE.PMREMGenerator(renderer);const envRT=pmrem.fromScene(env,.035);world.environment=envRT.texture;env.dispose();pmrem.dispose();
-  world.add(new THREE.HemisphereLight(0xd5e5ff,0x6c3c25,1.05));
-  const sun=new THREE.DirectionalLight(0xffe7c0,4.2);sun.position.set(-5,6,9);world.add(sun);
+  world.add(new THREE.HemisphereLight(0xd5e5ff,0x283e61,1.05));
+  const sun=new THREE.DirectionalLight(0xe0edff,4.2);sun.position.set(-5,6,9);world.add(sun);
   const rim=new THREE.DirectionalLight(0x78acff,2.15);rim.position.set(5,-2,-5);world.add(rim);
-  const soft=new THREE.DirectionalLight(0xffb977,1.4);soft.position.set(2,1,6);world.add(soft);
+  const soft=new THREE.DirectionalLight(0xa6cfff,1.4);soft.position.set(2,1,6);world.add(soft);
   const sculpt=new THREE.Group();world.add(sculpt);
-  const metal=new THREE.MeshStandardMaterial({color:0x26272b,metalness:.93,roughness:.29,envMapIntensity:1.45});
-  const brass=new THREE.MeshStandardMaterial({color:0xd9a760,metalness:.88,roughness:.26,envMapIntensity:1.2});
-  const dark=new THREE.MeshStandardMaterial({color:0x11181a,metalness:.53,roughness:.35});
-  const silicon=new THREE.MeshStandardMaterial({color:0x1a413a,metalness:.47,roughness:.33,envMapIntensity:1.35});
+  const metal=new THREE.MeshStandardMaterial({color:0x303b4d,metalness:.93,roughness:.29,envMapIntensity:1.45});
+  const alloy=new THREE.MeshStandardMaterial({color:0x9fb6d9,metalness:.88,roughness:.26,envMapIntensity:1.2});
+  const dark=new THREE.MeshStandardMaterial({color:0x121c2a,metalness:.53,roughness:.35});
+  const silicon=new THREE.MeshStandardMaterial({color:0x213d61,metalness:.47,roughness:.33,envMapIntensity:1.35});
   const lidT=createTexture(drawLid),boardT=createTexture(boardTexture);
   const capFront=new THREE.MeshStandardMaterial({map:lidT,metalness:.22,roughness:.47,envMapIntensity:.6});
   const boardFront=new THREE.MeshStandardMaterial({map:boardT,metalness:.32,roughness:.47});
@@ -81,41 +81,41 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
   const board=new THREE.Mesh(rounded(3.8,3.8,.10,.10),dark);board.position.z=-.34;sculpt.add(board);
   const pins=new THREE.Group();const pinGeom=new THREE.BoxGeometry(.09,.28,.12);
   // Pins in one instanced draw call, forming a genuine processor package.
-  const pinMesh=new THREE.InstancedMesh(pinGeom,brass,64);const dummy=new THREE.Object3D();
+  const pinMesh=new THREE.InstancedMesh(pinGeom,alloy,64);const dummy=new THREE.Object3D();
   for(let side=0;side<4;side++)for(let i=0;i<16;i++){const t=(i-7.5)*.215;const j=side*16+i;dummy.position.set(side===0?t:side===1?2.01:side===2?t:-2.01,side===0?2.01:side===1?t:side===2?-2.01:t,0);dummy.rotation.set(0,0,side%2?Math.PI/2:0);dummy.updateMatrix();pinMesh.setMatrixAt(j,dummy.matrix)}
   pins.add(pinMesh);board.add(pins);
   const traces=new THREE.Mesh(new THREE.PlaneGeometry(3.58,3.58),boardFront);traces.position.z=.06;board.add(traces);
   const die=new THREE.Mesh(rounded(1.63,1.63,.18,.075),silicon);die.position.z=.04;sculpt.add(die);
-  const dieFace=createTexture((c,w,h)=>{c.fillStyle="#122f2c";c.fillRect(0,0,w,h);for(let x=0;x<9;x++)for(let y=0;y<9;y++){c.fillStyle=(x+y)%3===0?"#c9a15e":"#368c77";c.fillRect(55+x*105,55+y*105,80,82)}c.strokeStyle="#efc98b";c.lineWidth=6;c.strokeRect(13,13,w-26,h-26)});
+  const dieFace=createTexture((c,w,h)=>{c.fillStyle="#1b304e";c.fillRect(0,0,w,h);for(let x=0;x<9;x++)for(let y=0;y<9;y++){c.fillStyle=(x+y)%3===0?"#a5c9fc":"#4776b1";c.fillRect(55+x*105,55+y*105,80,82)}c.strokeStyle="#c3ddff";c.lineWidth=6;c.strokeRect(13,13,w-26,h-26)});
   const diePlane=new THREE.Mesh(new THREE.PlaneGeometry(1.55,1.55),new THREE.MeshStandardMaterial({map:dieFace,metalness:.5,roughness:.25}));diePlane.position.z=.11;die.add(diePlane);
   const frame=new THREE.Group();sculpt.add(frame);frame.position.z=.22;
   const frameGeomH=new THREE.BoxGeometry(3.64,.16,.12),frameGeomV=new THREE.BoxGeometry(.16,3.32,.12);
-  for(const s of [-1,1]){const h=new THREE.Mesh(frameGeomH,brass);h.position.y=s*1.74;frame.add(h);const v=new THREE.Mesh(frameGeomV,brass);v.position.x=s*1.74;frame.add(v)}
+  for(const s of [-1,1]){const h=new THREE.Mesh(frameGeomH,alloy);h.position.y=s*1.74;frame.add(h);const v=new THREE.Mesh(frameGeomV,alloy);v.position.x=s*1.74;frame.add(v)}
   const lid=new THREE.Group();sculpt.add(lid);lid.position.z=.47;const cap=new THREE.Mesh(rounded(3.41,3.41,.24,.18),metal);lid.add(cap);
-  const capEdge=new THREE.Mesh(rounded(3.36,3.36,.06,.16),brass);capEdge.position.z=.128;lid.add(capEdge);
+  const capEdge=new THREE.Mesh(rounded(3.36,3.36,.06,.16),alloy);capEdge.position.z=.128;lid.add(capEdge);
   const inscription=new THREE.Mesh(new THREE.PlaneGeometry(3.22,3.22),capFront);inscription.position.z=.168;lid.add(inscription);
   // Low-key particles and thin scanning rings, actual world-space depth.
   const points=new Float32Array(100*3);for(let i=0;i<100;i++){const a=i*2.399963,rad=2.7+(i%17)/7;points[i*3]=Math.cos(a)*rad;points[i*3+1]=Math.sin(a)*rad;points[i*3+2]=Math.sin(i*1.83)*2.9;}
   const dotsG=new THREE.BufferGeometry();dotsG.setAttribute("position",new THREE.BufferAttribute(points,3));
-  const dots=new THREE.Points(dotsG,new THREE.PointsMaterial({color:0xd9ad79,size:.028,transparent:true,opacity:.54,sizeAttenuation:true}));world.add(dots);
-  const ringM=new THREE.MeshBasicMaterial({color:0xb89869,transparent:true,opacity:.16});
+  const dots=new THREE.Points(dotsG,new THREE.PointsMaterial({color:0x8ab9fb,size:.028,transparent:true,opacity:.54,sizeAttenuation:true}));world.add(dots);
+  const ringM=new THREE.MeshBasicMaterial({color:0x8ab9fb,transparent:true,opacity:.16});
   const ringG=new THREE.TorusGeometry(3.4,.009,5,100);const ringOne=new THREE.Mesh(ringG,ringM);ringOne.rotation.set(.5,.2,0);ringOne.position.z=-.95;world.add(ringOne);
   const ringTwo=new THREE.Mesh(ringG,ringM);ringTwo.rotation.set(-.5,.4,.2);ringTwo.scale.setScalar(1.13);ringTwo.position.z=-1.3;world.add(ringTwo);
   // All active product views are physical textured display objects. Preview images
   // are loaded only for the active project and its neighbours.
-  // Scroll-resolved molten data stream: faceted gold droplets, with actual
+  // Scroll-resolved molten data stream: faceted silver-blue droplets, with actual
   // perspective, between the exposed silicon and the first physical screen.
   // A single instanced draw call; no translucent postprocessing or video.
   const pourPath=new THREE.CubicBezierCurve3(new THREE.Vector3(-.65,.53,.7),new THREE.Vector3(-2.3,2.1,2.85),new THREE.Vector3(2.15,-2.7,2.45),new THREE.Vector3(.10,.12,.8));
-  const beadMaterial=new THREE.MeshStandardMaterial({color:0xffc68a,metalness:.72,roughness:.21,emissive:0xba5b18,emissiveIntensity:.27,envMapIntensity:1.3});
+  const beadMaterial=new THREE.MeshStandardMaterial({color:0xa5ceff,metalness:.72,roughness:.21,emissive:0x427fda,emissiveIntensity:.27,envMapIntensity:1.3});
   const pour=new THREE.InstancedMesh(new THREE.SphereGeometry(1,9,7),beadMaterial,88);
   pour.frustumCulled=false;pour.visible=false;world.add(pour);
   const beadDummy=new THREE.Object3D(),beadPos=new THREE.Vector3(),beadTangent=new THREE.Vector3(),beadUp=new THREE.Vector3(0,1,0);
   const loader=new THREE.TextureLoader(),loaded=new Set<number>(),texs:THREE.Texture[]=[];
   const projectGroups:THREE.Group[]=[],screenSurfaces:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>[][]=[];
-  const black=new THREE.MeshStandardMaterial({color:0x121315,metalness:.63,roughness:.28});
-  const edge=new THREE.MeshStandardMaterial({color:0xb78550,metalness:.89,roughness:.35});
-  const blank=new THREE.MeshBasicMaterial({color:0x383838});
+  const black=new THREE.MeshStandardMaterial({color:0x111824,metalness:.63,roughness:.28});
+  const edge=new THREE.MeshStandardMaterial({color:0x8ca4c7,metalness:.89,roughness:.35});
+  const blank=new THREE.MeshBasicMaterial({color:0x293647});
   for(let i=0;i<projects.length;i++){
    const g=new THREE.Group();g.visible=false;world.add(g);projectGroups.push(g);
    const urls=previews(projects[i].id),surfaces:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>[]=[];
@@ -126,7 +126,7 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
     const bezel=new THREE.Mesh(rounded(width+.13,height+.13,.036,isPhone?.10:.07),edge);bezel.position.z=.078;holder.add(bezel);
     const surface=new THREE.Mesh(new THREE.PlaneGeometry(width,height),blank.clone());surface.position.z=.105;holder.add(surface);surfaces.push(surface);
     // Small indicator native to the device rather than a flat CSS overlay.
-    const indicator=new THREE.Mesh(new THREE.SphereGeometry(.022,8,8),new THREE.MeshBasicMaterial({color:0xe7b46d}));
+    const indicator=new THREE.Mesh(new THREE.SphereGeometry(.022,8,8),new THREE.MeshBasicMaterial({color:0xa5d3ff}));
     indicator.position.set(width*.43,-height*.5-.045,.123);holder.add(indicator);g.add(holder);
    });screenSurfaces.push(surfaces);
   }
@@ -155,7 +155,7 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
   const stage=stageRef.current;stage?.addEventListener("pointermove",pointer,{passive:true});stage?.addEventListener("pointerleave",leave,{passive:true});
   function tick(t:number){
    frameId=0;if(disposed||!visible)return;
-   const dt=Math.min(.2,prevT?(t-prevT)/1000:1/60);prevT=t;const damp=1-Math.exp(-dt*12);cur=mix(cur,progress.current,damp);if(Math.abs(cur-progress.current)<.0008)cur=progress.current;
+   const dt=Math.min(.2,prevT?(t-prevT)/1000:1/60);prevT=t;const damp=1-Math.exp(-dt*8.5);cur=mix(cur,progress.current,damp);if(Math.abs(cur-progress.current)<.0008)cur=progress.current;
    mouseX=mix(mouseX,pointerX,Math.min(1,dt*5));mouseY=mix(mouseY,pointerY,Math.min(1,dt*5));
    if(Math.abs(mouseX-pointerX)<.001)mouseX=pointerX;if(Math.abs(mouseY-pointerY)<.001)mouseY=pointerY;
    if(!dirty&&Math.abs(lastCur-cur)<.0008&&Math.abs(lastX-mouseX)<.001&&Math.abs(lastY-mouseY)<.001){frameId=requestAnimationFrame(tick);return}
