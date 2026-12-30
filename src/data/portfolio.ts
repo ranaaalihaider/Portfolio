@@ -88,6 +88,10 @@ export const projects = [
       "/projects/Gituni/gituni-home.jpg",
       "/projects/Gituni/gituni-capabilities.jpg",
       "/projects/Gituni/gituni-dependencies.jpg",
+      "/projects/Gituni/gituni-system-architecture.png",
+      "/projects/Gituni/gituni-api-data-flow.png",
+      "/projects/Gituni/gituni-dependency-graph.png",
+      "/projects/Gituni/gituni-quality-metrics.png",
       "/projects/Gituni/developer-profile.png",
       "/projects/Gituni/developer-ranking-&-leaderboard.png",
       "/projects/Gituni/repository-management.png"
