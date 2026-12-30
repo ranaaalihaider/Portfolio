@@ -39,6 +39,8 @@ import {
 import { liveProducts } from "@/data/products";
 import { useLiveProductVersion } from "@/hooks/useLiveProductVersion";
 import css from "./CinematicPortfolio.module.css";
+import dynamic from "next/dynamic";
+const CinematicAvatar3D = dynamic(() => import("./CinematicAvatar3D"), {ssr:false,loading:()=> <img src="/images/portfolio-motion/ali-cinematic-hd.webp" alt="Cinematic studio portrait of Ali Haider" width={1105} height={1423} className={css.portrait} />});
 type Project = (typeof projects)[number];
 const fmt = (n: number) => String(n).padStart(2, "0");
 const nav = [
@@ -303,16 +305,7 @@ function ScrollStory() {
           className={css.portraitWrap}
           style={{ opacity: heroOpacity, scale: heroScale, y: heroY, visibility: heroVisibility }}
         >
-          <img
-            src="/images/portfolio-motion/ali-cinematic-hd.webp"
-            alt="Cinematic studio portrait of Ali Haider"
-            width={1105}
-            height={1423}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className={css.portrait}
-          />
+          <CinematicAvatar3D x={mx} y={my} reduced={reduced} />
         </motion.div>
         <motion.div
           className={css.nameLayer}
