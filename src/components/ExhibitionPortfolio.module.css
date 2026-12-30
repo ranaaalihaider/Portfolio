@@ -39,3 +39,21 @@
 .atriumText h1{letter-spacing:-.065em}.atriumText h1 em{letter-spacing:-.062em}
 .motionToggle{font-size:9px!important}
 @media(max-width:640px){.atriumText h1 em{font-size:.68em;letter-spacing:-.07em}}
+/* Stable, already-rendered frames: only GPU-friendly transforms and opacity change. */
+.exhibitFrame{transition:transform .46s cubic-bezier(.22,.8,.28,1),opacity .36s ease;backface-visibility:hidden;will-change:transform,opacity;box-shadow:0 18px 30px #33264432,0 0 0 4px #fffcf69c}
+.exhibitFrame[disabled]{cursor:default}
+.exhibitFrame img{pointer-events:none}
+.shell[data-motion-paused=true] .exhibitFrame{transition:none}
+.nextRoom:disabled{opacity:.3;cursor:default}
+.carouselControls span{text-align:center}
+.atriumSculpture{overflow:visible}
+.atriumSculpture .sculptureInner{width:72%;margin-left:21%;filter:none}
+.avatar{position:absolute;z-index:5;left:-1%;bottom:10%;height:80%;width:48%;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;pointer-events:none;filter:drop-shadow(0 16px 14px #33264242)}
+.avatar img{width:100%;height:100%;object-fit:contain;object-position:bottom center;min-height:0;display:block}
+.avatar>span{position:absolute;bottom:0;left:0;padding:7px 10px;background:#fffef6eb;border-left:2px solid #6345e8;font:600 9px/1.2 var(--font-spline-mono),monospace;letter-spacing:.08em;white-space:nowrap}
+.sculptureLabel{z-index:7}
+.hall{will-change:transform}
+.hallWash{transition:none}
+.header,.footer{backdrop-filter:none}
+@media(max-width:640px){.atriumSculpture .sculptureInner{width:66%;margin-left:24%}.avatar{left:0%;width:43%;height:83%;bottom:8%;filter:drop-shadow(0 5px 6px #33264236)}.avatar>span{font-size:7px;padding:4px 5px;bottom:-2px}.sculptureLabel{bottom:-3px}}
+@media(prefers-reduced-motion:reduce){.exhibitFrame{transition:none}}

@@ -33,7 +33,7 @@ export default function PortfolioModes() {
   const mode = useSyncExternalStore(
     subscribe,
     readMode,
-    () => "cinematic" as Mode,
+    () => null as Mode | null,
   );
   const switched = useRef(false);
   useLayoutEffect(() => {
@@ -61,6 +61,12 @@ export default function PortfolioModes() {
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event(EVENT));
   };
+  if (mode === null) return (
+    <main className={styles.boot} aria-busy="true" aria-label="Loading portfolio">
+      <div className={styles.bootMark}><span>AH<i>.</i></span><small>ALI HAIDER / PORTFOLIO</small><div className={styles.bootLine}/><p>Preparing your experience</p></div>
+      <noscript><p>Ali Haider • Software engineer. <a href="/cv.pdf">Download CV</a> · <a href="/products">Software products</a></p></noscript>
+    </main>
+  );
   const switcher = (
     <div
       className={styles.switcher}

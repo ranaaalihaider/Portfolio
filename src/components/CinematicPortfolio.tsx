@@ -189,6 +189,9 @@ function Header({ switcher }: { switcher: ReactNode }) {
     </header>
   );
 }
+// A continuous ease avoids angular velocity changes at individual scroll keyframes.
+const scrollEase = (t: number) => t * t * (3 - 2 * t);
+const scrollTransition = { ease: scrollEase };
 function ScrollStory() {
   const stage = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -196,48 +199,52 @@ function ScrollStory() {
     target: stage,
     offset: ["start start", "end end"],
   });
+  // One critically damped spring drives all scroll-linked layers. Keep motion
+  // responsive on trackpads and wheels without rushing between discrete scenes.
   const p = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 27,
-    mass: 0.38,
+    stiffness: 155,
+    damping: 25,
+    mass: 1,
     restDelta: 0.0001,
+    restSpeed: 0.001,
   });
-  const heroOpacity = useTransform(p, [0, 0.18, 0.3], [1, 1, 0]);
-  const heroScale = useTransform(p, [0, 0.19, 0.36], [1, 1.06, 3.15]);
-  const heroY = useTransform(p, [0, 0.32], [0, -82]);
-  const titleY = useTransform(p, [0, 0.22, 0.35], [0, -80, -150]);
-  const titleOpacity = useTransform(p, [0, 0.14, 0.25], [1, 1, 0]);
-  const titleVisibility = useTransform(p, (value) =>
-    value > 0.27 ? "hidden" : "visible",
-  );
-  const ringScale = useTransform(p, [0, 0.21, 0.34, 0.49], [1, 1.1, 3, 8]);
-  const ringOpacity = useTransform(
-    p,
-    [0, 0.24, 0.4, 0.5],
-    [0.9, 0.92, 0.65, 0],
-  );
-  const ringRotate = useTransform(p, [0, 1], [-18, 70]);
-  const flash = useTransform(p, [0.23, 0.32, 0.4], [0, 0.75, 0]);
-  const tunnelOpacity = useTransform(
-    p,
-    [0.25, 0.36, 0.66, 0.78],
-    [0, 1, 0.95, 0],
-  );
-  const tunnelScale = useTransform(p, [0.25, 0.48, 0.74], [0.55, 1.35, 3]);
-  const introOpacity = useTransform(p, [0.27, 0.39, 0.51, 0.6], [0, 1, 1, 0]);
-  const introScale = useTransform(p, [0.3, 0.39, 0.57], [0.68, 1, 1.13]);
-  const firstOpacity = useTransform(p, [0.51, 0.63, 0.76, 0.84], [0, 1, 1, 0]);
-  const firstX = useTransform(p, [0.5, 0.66, 0.84], [150, 0, -200]);
-  const firstRotate = useTransform(p, [0.51, 0.65, 0.84], [26, 0, -20]);
-  const secondOpacity = useTransform(p, [0.75, 0.85, 0.97, 1], [0, 1, 1, 1]);
-  const secondX = useTransform(p, [0.75, 0.88, 1], [170, 0, -15]);
-  const secondRotate = useTransform(p, [0.75, 0.88, 1], [-26, 0, 0]);
+  const heroOpacity = useTransform(p, [0, 0.19, 0.35], [1, 1, 0], scrollTransition);
+  const heroScale = useTransform(p, [0, 0.19, 0.35], [1, 1.045, 1.65], scrollTransition);
+  const heroY = useTransform(p, [0, 0.35], [0, -54], scrollTransition);
+  const titleY = useTransform(p, [0, 0.15, 0.32], [0, -4, -110], scrollTransition);
+  const titleOpacity = useTransform(p, [0, 0.14, 0.29], [1, 1, 0], scrollTransition);
+  const titleVisibility = useTransform(p, (v) => v >= 0.30 ? "hidden" : "visible");
+  const heroVisibility = useTransform(p, (v) => v >= 0.36 ? "hidden" : "visible");
+  // Expanding a shadowed ring to 8× caused large backing textures on every
+  // scroll frame; the shorter zoom plus tunnel cross-fade gives the same portal
+  // effect at a fraction of the pixel cost.
+  const ringScale = useTransform(p, [0, 0.20, 0.35, 0.47], [1, 1.08, 1.8, 2.0], scrollTransition);
+  const ringOpacity = useTransform(p, [0, 0.20, 0.36, 0.48], [0.9, 0.92, 0.61, 0], scrollTransition);
+  const ringRotate = useTransform(p, [0, 0.48], [-18, 22], scrollTransition);
+  const ringVisibility = useTransform(p, (v) => v >= 0.49 ? "hidden" : "visible");
+  const flash = useTransform(p, [0.23, 0.33, 0.43], [0, 0.38, 0], scrollTransition);
+  const flashVisibility = useTransform(p, (v) => v <= 0.23 || v >= 0.43 ? "hidden" : "visible");
+  const tunnelOpacity = useTransform(p, [0.20, 0.35, 0.63, 0.78], [0, 1, 0.90, 0], scrollTransition);
+  const tunnelScale = useTransform(p, [0.20, 0.42, 0.78], [0.70, 1.04, 1.65], scrollTransition);
+  const tunnelRotate = useTransform(p, [0.20, 0.78], [-8, 14], scrollTransition);
+  const tunnelVisibility = useTransform(p, (v) => v <= 0.20 || v >= 0.78 ? "hidden" : "visible");
+  const introOpacity = useTransform(p, [0.25, 0.37, 0.53, 0.64], [0, 1, 1, 0], scrollTransition);
+  const introScale = useTransform(p, [0.25, 0.39, 0.64], [0.83, 1, 1.075], scrollTransition);
+  const introVisibility = useTransform(p, (v) => v <= 0.25 || v >= 0.64 ? "hidden" : "visible");
+  const firstOpacity = useTransform(p, [0.53, 0.65, 0.76, 0.85], [0, 1, 1, 0], scrollTransition);
+  const firstX = useTransform(p, [0.53, 0.65, 0.76, 0.85], [110, 0, 0, -115], scrollTransition);
+  const firstRotate = useTransform(p, [0.53, 0.65, 0.76, 0.85], [15, 0, 0, -14], scrollTransition);
+  const firstVisibility = useTransform(p, (v) => v <= 0.53 || v >= 0.85 ? "hidden" : "visible");
+  const secondOpacity = useTransform(p, [0.75, 0.89, 1], [0, 1, 1], scrollTransition);
+  const secondX = useTransform(p, [0.75, 0.89, 1], [120, 0, 0], scrollTransition);
+  const secondRotate = useTransform(p, [0.75, 0.89, 1], [-15, 0, 0], scrollTransition);
+  const secondVisibility = useTransform(p, (v) => v <= 0.75 ? "hidden" : "visible");
   const pointerX = useMotionValue(0),
     pointerY = useMotionValue(0);
-  const mx = useSpring(pointerX, { stiffness: 95, damping: 22 }),
-    my = useSpring(pointerY, { stiffness: 95, damping: 22 });
-  const tx = useTransform(mx, [-1, 1], [-22, 22]),
-    ty = useTransform(my, [-1, 1], [-14, 14]);
+  const mx = useSpring(pointerX, { stiffness: 105, damping: 25 }),
+    my = useSpring(pointerY, { stiffness: 105, damping: 25 });
+  const tx = useTransform(mx, [-1, 1], [-9, 9]),
+    ty = useTransform(my, [-1, 1], [-7, 7]);
   const reset = () => {
     pointerX.set(0);
     pointerY.set(0);
@@ -252,10 +259,10 @@ function ScrollStory() {
       <div
         className={css.stage}
         onPointerMove={(e) => {
-          if (reduced || e.pointerType === "touch") return;
-          const r = e.currentTarget.getBoundingClientRect();
-          pointerX.set(((e.clientX - r.left) / r.width) * 2 - 1);
-          pointerY.set(((e.clientY - r.top) / r.height) * 2 - 1);
+          if (reduced || e.pointerType === "touch" || p.get() >= 0.34) return;
+          // The stage is viewport-sticky. No layout read on pointer frames.
+          pointerX.set((e.clientX / window.innerWidth) * 2 - 1);
+          pointerY.set((e.clientY / window.innerHeight) * 2 - 1);
         }}
         onPointerLeave={reset}
       >
@@ -264,7 +271,7 @@ function ScrollStory() {
         <motion.div className={css.stageGlow} style={{ x: tx, y: ty }} />
         <motion.div
           className={css.ringSpace}
-          style={{ scale: ringScale, opacity: ringOpacity, rotate: ringRotate }}
+          style={{ scale: ringScale, opacity: ringOpacity, rotate: ringRotate, visibility: ringVisibility }}
           aria-hidden="true"
         >
           <div className={css.ringCore} />
@@ -283,7 +290,7 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={css.heroWords}
-          style={{ opacity: titleOpacity, y: titleY }}
+          style={{ opacity: titleOpacity, y: titleY, visibility: titleVisibility }}
           aria-hidden="true"
         >
           <span>DESIGN.</span>
@@ -291,15 +298,16 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={css.portraitWrap}
-          style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
+          style={{ opacity: heroOpacity, scale: heroScale, y: heroY, x: tx, visibility: heroVisibility }}
         >
-          <motion.img
-            style={{ x: tx, y: ty }}
-            src="/images/portfolio-motion/ali-cinematic.webp"
+          <img
+            src="/images/portfolio-motion/ali-cinematic-hd.webp"
             alt="Cinematic studio portrait of Ali Haider"
             width={1105}
             height={1423}
             fetchPriority="high"
+            loading="eager"
+            decoding="async"
             className={css.portrait}
           />
         </motion.div>
@@ -338,7 +346,7 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={css.tunnel}
-          style={{ opacity: tunnelOpacity, scale: tunnelScale }}
+          style={{ opacity: tunnelOpacity, scale: tunnelScale, rotate: tunnelRotate, visibility: tunnelVisibility }}
           aria-hidden="true"
         >
           {Array.from({ length: 12 }, (_, i) => (
@@ -356,12 +364,12 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={css.flash}
-          style={{ opacity: flash }}
+          style={{ opacity: flash, visibility: flashVisibility }}
           aria-hidden="true"
         />
         <motion.div
           className={css.introLayer}
-          style={{ opacity: introOpacity, scale: introScale }}
+          style={{ opacity: introOpacity, scale: introScale, visibility: introVisibility }}
           aria-hidden="true"
         >
           <span>01 / FROM IDEA TO REALITY</span>
@@ -375,7 +383,7 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={css.stageProject}
-          style={{ opacity: firstOpacity, x: firstX, rotateY: firstRotate }}
+          style={{ opacity: firstOpacity, x: firstX, rotateY: firstRotate, visibility: firstVisibility }}
           aria-hidden="true"
         >
           <div className={css.stageProjectMeta}>
@@ -399,7 +407,7 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={`${css.stageProject} ${css.lastStage}`}
-          style={{ opacity: secondOpacity, x: secondX, rotateY: secondRotate }}
+          style={{ opacity: secondOpacity, x: secondX, rotateY: secondRotate, visibility: secondVisibility }}
           aria-hidden="true"
         >
           <div className={css.stageProjectMeta}>
@@ -431,7 +439,7 @@ function ScrollStory() {
             SKIP INTRO <ArrowDown size={12} />
           </a>
         </div>
-        <motion.div className={css.scrollCue} style={{ opacity: titleOpacity }}>
+        <motion.div className={css.scrollCue} style={{ opacity: titleOpacity, visibility: titleVisibility }}>
           <ArrowDown size={18} /> SCROLL TO ENTER
         </motion.div>
       </div>
