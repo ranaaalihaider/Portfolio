@@ -1,19 +1,20 @@
 "use client";
 
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { Clapperboard, Orbit } from "lucide-react";
+import { Clapperboard, Images } from "lucide-react";
 import CinematicPortfolio from "./CinematicPortfolio";
-import DeveloperUniverse from "./DeveloperUniverse";
+import ExhibitionPortfolio from "./ExhibitionPortfolio";
 import styles from "./PortfolioModes.module.css";
 
-type Mode = "cinematic" | "universe";
+type Mode = "cinematic" | "exhibition";
 const KEY = "alihaider-portfolio-ui-v2";
 const EVENT = "alihaider-ui-change";
 function readMode(): Mode {
   const urlMode = new URLSearchParams(window.location.search).get("ui");
-  if (urlMode === "cinematic" || urlMode === "universe") return urlMode;
+  if (urlMode === "cinematic") return "cinematic";
+  if (urlMode === "exhibition" || urlMode === "universe") return "exhibition";
   try {
-    return localStorage.getItem(KEY) === "universe" ? "universe" : "cinematic";
+    return ["universe", "exhibition"].includes(localStorage.getItem(KEY) || "") ? "exhibition" : "cinematic";
   } catch {
     return "cinematic";
   }
@@ -56,6 +57,7 @@ export default function PortfolioModes() {
     const url = new URL(window.location.href);
     url.searchParams.set("ui", next);
     url.hash = "";
+    url.searchParams.delete("room");
     window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new Event(EVENT));
   };
@@ -77,19 +79,19 @@ export default function PortfolioModes() {
         <span>Cinematic</span>
       </button>
       <button
-        data-ui-mode="universe"
+        data-ui-mode="exhibition"
         type="button"
-        aria-pressed={mode === "universe"}
-        onClick={() => switchTo("universe")}
-        title="Interactive developer universe"
+        aria-pressed={mode === "exhibition"}
+        onClick={() => switchTo("exhibition")}
+        title="Interactive 3D exhibition"
       >
-        <Orbit size={16} />
-        <span>Universe</span>
+        <Images size={16} />
+        <span>Exhibition</span>
       </button>
     </div>
   );
-  return mode === "universe" ? (
-    <DeveloperUniverse switcher={switcher} />
+  return mode === "exhibition" ? (
+    <ExhibitionPortfolio switcher={switcher} />
   ) : (
     <CinematicPortfolio switcher={switcher} />
   );
