@@ -1,5 +1,4 @@
-import PremiumPortfolio from "@/components/PremiumPortfolio";
-
+import PortfolioModes from "@/components/PortfolioModes";
 export default function Home() {
-  return <PremiumPortfolio />;
+  return <PortfolioModes />;
 }

@@ -1,0 +1,74 @@
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #ffffff2b;
+  background: #10131be8;
+  border-radius: 100px;
+  box-shadow: 0 8px 28px #0003;
+  white-space: nowrap;
+  flex: none;
+  color: #e7e7f0;
+  font-family: var(--font-instrument-sans), sans-serif;
+  line-height: 1;
+}
+.label {
+  font:
+    500 8px/1 var(--font-spline-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  color: #a4adba;
+  padding: 0 6px 0 8px;
+}
+.switcher button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  padding: 9px 11px;
+  color: #bec4d2;
+  cursor: pointer;
+  font:
+    600 11px/1 var(--font-instrument-sans),
+    sans-serif;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.switcher button[aria-pressed="true"] {
+  background: #eef1f9;
+  color: #111621;
+}
+.switcher button:hover {
+  transform: translateY(-1px);
+  color: white;
+}
+.switcher button[aria-pressed="true"]:hover {
+  color: #111621;
+}
+.switcher button:focus-visible {
+  outline: 2px solid #65c8ff;
+  outline-offset: 3px;
+}
+@media (max-width: 500px) {
+  .label {
+    display: none;
+  }
+  .switcher {
+    gap: 2px;
+    padding: 3px;
+  }
+  .switcher button {
+    padding: 8px 8px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .switcher button svg {
+    width: 13px;
+    height: 13px;
+  }
+}
