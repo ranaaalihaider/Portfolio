@@ -73,3 +73,7 @@
 .shell{height:100dvh;min-height:100dvh;inset:0;width:100%}
 :global(html):has(.shell),:global(body):has(.shell),:global(.overflow-x-hidden):has(> .shell){overflow:clip!important}
 .shell{overflow:clip}
+
+/* Keep screenshot colors independent of the decorative room and exhibit lighting. */
+.sculpturePanel{opacity:1}
+.exhibitFrame img,.sculpturePanel img,.sculpturePanelMain img,.mobilePreview>img,.caseImage img,.caseThumbs img,.projectIndex img{filter:none;mix-blend-mode:normal;image-rendering:auto}

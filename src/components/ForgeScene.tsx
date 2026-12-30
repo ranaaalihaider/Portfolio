@@ -10,7 +10,8 @@ const clamp=(a:number,lo=0,hi=1)=>Math.max(lo,Math.min(hi,a));
 const ease=(x:number)=>{const t=clamp(x);return t*t*(3-2*t)};
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const mobileIds=new Set(["civiceyeai","halfway","propbook"]);
-const previews=(id:string)=>mobileIds.has(id)?[0,1,2].map((i)=>`/images/portfolio-motion/exhibits/${id}${i?"-"+(i+1):""}.webp`):[`/images/portfolio-motion/exhibits/${id}.webp`];
+// Use the untouched project screenshot files, not the resized exhibition derivatives.
+const previews=(id:string)=>{const p=projects.find(p=>p.id===id);return p?.screenshots.slice(0,mobileIds.has(id)?3:1)??[]};
 function rounded(w:number,h:number,depth:number,r=.14) {
  const x=-w/2,y=-h/2,s=new THREE.Shape();
  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
@@ -115,7 +116,9 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
   const projectGroups:THREE.Group[]=[],screenSurfaces:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>[][]=[];
   const black=new THREE.MeshStandardMaterial({color:0x111824,metalness:.63,roughness:.28});
   const edge=new THREE.MeshStandardMaterial({color:0x8ca4c7,metalness:.89,roughness:.35});
-  const blank=new THREE.MeshBasicMaterial({color:0x293647});
+  // Device frames receive scene lighting; screenshots are emissive, color-accurate
+  // display surfaces. ACES/exposure must never alter the screenshot pixels.
+  const blank=new THREE.MeshBasicMaterial({color:0x293647,toneMapped:false});
   for(let i=0;i<projects.length;i++){
    const g=new THREE.Group();g.visible=false;world.add(g);projectGroups.push(g);
    const urls=previews(projects[i].id),surfaces:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>[]=[];
@@ -138,7 +141,7 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
    if(index<0||index>=projects.length||loaded.has(index))return;loaded.add(index);
    previews(projects[index].id).forEach((url,j)=>loader.load(url,tex=>{
     if(disposed){tex.dispose();return}
-    tex.colorSpace=THREE.SRGBColorSpace;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+    tex.colorSpace=THREE.SRGBColorSpace;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     // Contain screenshot with preserved aspect ratio inside the physical display.
     const mesh=screenSurfaces[index][j];const im=tex.image as HTMLImageElement;const w=mesh.geometry.parameters.width,h=mesh.geometry.parameters.height;
     const ratio=im.width/im.height,fit=w/h;if(ratio>fit)mesh.scale.set(1,fit/ratio,1);else mesh.scale.set(ratio/fit,1,1);
@@ -147,7 +150,7 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
   }
   loadProject(0);loadProject(1);
   let visible=true,sizeW=1,sizeH=1,isSmall=false,frameId=0,cur=progress.current,prevT=0,pointerX=0,pointerY=0,mouseX=0,mouseY=0,lastCur=NaN,lastX=NaN,lastY=NaN;
-  function resize(){sizeW=root!.clientWidth;sizeH=root!.clientHeight;if(sizeW<1||sizeH<1)return;isSmall=sizeW<650;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,software?.72:isSmall?1.25:1.45));dirty=true;renderer.setSize(sizeW,sizeH,false);cam.aspect=sizeW/sizeH;cam.updateProjectionMatrix()}
+  function resize(){sizeW=root!.clientWidth;sizeH=root!.clientHeight;if(sizeW<1||sizeH<1)return;isSmall=sizeW<650;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,software?1:isSmall?1.5:2));dirty=true;renderer.setSize(sizeW,sizeH,false);cam.aspect=sizeW/sizeH;cam.updateProjectionMatrix()}
   const ro=new ResizeObserver(resize);ro.observe(root);resize();
   const observer=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible&&!frameId){dirty=true;frameId=requestAnimationFrame(tick)}},{threshold:.01});observer.observe(root);
   const pointer=(e:PointerEvent)=>{const b=root.getBoundingClientRect();pointerX=clamp((e.clientX-b.left)/Math.max(1,b.width),0,1)*2-1;pointerY=clamp((e.clientY-b.top)/Math.max(1,b.height),0,1)*2-1};
@@ -173,7 +176,7 @@ export default function ForgeScene({progress, stageRef, reduced, active}:Props){
    die.position.set(-.03*expand,.20*expand,.04+expand*.54);
    lid.position.set(1.65*reveal+.50*pass,1.55*expand-.2*reveal,.47+1.6*pass+.42*expand);
    lid.rotation.set(-.73*reveal,-.85*reveal,.15*expand);
-   const stream=ease((cur-.41)/1.55),streamFade=1-ease((cur-1.75)/.57);
+   const stream=ease((cur-.41)/1.55),streamFade=1-ease((cur-1.30)/.62);
    pour.visible=stream>.006&&streamFade>.006;
    if(pour.visible){
     for(let j=0;j<88;j++){

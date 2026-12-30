@@ -39,6 +39,7 @@ import {
 import { liveProducts } from "@/data/products";
 import { useLiveProductVersion } from "@/hooks/useLiveProductVersion";
 import css from "./CinematicPortfolio.module.css";
+import CinematicPortraitFollow from "./CinematicPortraitFollow";
 type Project = (typeof projects)[number];
 const fmt = (n: number) => String(n).padStart(2, "0");
 const nav = [
@@ -249,6 +250,9 @@ function ScrollStory() {
     pointerX.set(0);
     pointerY.set(0);
   };
+  useEffect(() => p.on("change", value => {
+    if (value >= .34) { pointerX.set(0); pointerY.set(0); }
+  }), [p, pointerX, pointerY]);
   return (
     <section
       ref={stage}
@@ -298,18 +302,9 @@ function ScrollStory() {
         </motion.div>
         <motion.div
           className={css.portraitWrap}
-          style={{ opacity: heroOpacity, scale: heroScale, y: heroY, x: tx, visibility: heroVisibility }}
+          style={{ opacity: heroOpacity, scale: heroScale, y: heroY, visibility: heroVisibility }}
         >
-          <img
-            src="/images/portfolio-motion/ali-cinematic-hd.webp"
-            alt="Cinematic studio portrait of Ali Haider"
-            width={1105}
-            height={1423}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className={css.portrait}
-          />
+          <CinematicPortraitFollow x={mx} y={my} reduced={reduced} />
         </motion.div>
         <motion.div
           className={css.nameLayer}
