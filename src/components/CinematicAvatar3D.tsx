@@ -4,7 +4,7 @@ import type { MotionValue } from "framer-motion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import css from "./CinematicPortfolio.module.css";
-const MODEL="/images/portfolio-motion/ali-cinematic-rig.glb";
+const MODEL="/images/portfolio-motion/ali-cinematic-likeness.glb";
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 export default function CinematicAvatar3D({x,y,reduced}:{x:MotionValue<number>;y:MotionValue<number>;reduced:boolean|null}){
  const host=useRef<HTMLDivElement>(null),fallback=useRef<HTMLImageElement>(null);
